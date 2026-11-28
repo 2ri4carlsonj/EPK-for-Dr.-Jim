@@ -72,7 +72,8 @@
     .tour-foot a:not(.btn) { color: var(--bone); font-weight: 700; }
 
     /* WATCH */
-    .vids { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 32px); }
+    .vids { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(16px, 3vw, 40px); align-items: end; }
+    .vid h3 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
     .vid video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; border: 1px solid var(--line); }
     .vid h3 { margin-top: 1rem; }
     .vid p { color: var(--bone-2); margin: .4rem 0 0; }
@@ -149,7 +150,7 @@
           <a href="#book" class="btn btn--red">Book the duo</a>
           <a href="#watch" class="btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>
-            Watch 30 seconds
+            Watch 35 seconds
           </a>
         </div>
       </div>
@@ -237,22 +238,15 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Hear it <span class="red">for yourself</span></h2>
-        <p class="lead">Thirty seconds is all it takes. Then picture this in your room on a Friday night.</p>
+        <p class="lead">Thirty-five seconds is all it takes. Then picture this in your room on a Friday night.</p>
       </div>
-      <div class="vids">
-        <div class="vid">
-          <video controls playsinline preload="metadata" poster="promo-poster.jpg">
-            <source src="promo.mp4" type="video/mp4">
-          </video>
-          <h3>The 30-second pitch</h3>
-          <p>Classic rock meets modern country, in half a minute.</p>
-        </div>
-        <div class="vid">
-          <video controls playsinline preload="metadata" poster="promo-45-poster.jpg">
-            <source src="promo-45.mp4" type="video/mp4">
-          </video>
-          <h3>The 45-second cut</h3>
-          <p>Bars, patios, packed rooms and sing-alongs.</p>
+      <div class="vids vid">
+        <video controls playsinline preload="metadata" poster="promo-poster.jpg">
+          <source src="promo.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h3>The 35-second pitch</h3>
+          <p>Classic rock meets modern country. Bars, patios, packed rooms and sing-alongs.</p>
         </div>
       </div>
       <div class="shots">
