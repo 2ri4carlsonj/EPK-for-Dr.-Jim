@@ -1,162 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Song List | Jim & Rob Acoustic Duo</title>
-<meta name="description" content="What Jim & Rob play — classic rock, modern country, oldies, sing-alongs. 80+ songs, zero backing tracks.">
-<link rel="icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0a0b;--bg2:#121214;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.09);--text:#f5f5f4;--muted:#a1a1aa;--grad:linear-gradient(90deg,#fbbf24,#f97316,#ef4444)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6}
-.container{max-width:1150px;margin:0 auto;padding:0 20px}
-.bebas{font-family:'Bebas Neue',sans-serif}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(10,10,11,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-wrapper{display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Bebas Neue';font-size:1.8rem;color:var(--text);text-decoration:none;letter-spacing:0.06em}
-.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav-links{display:flex;gap:24px;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.12em}
-.nav-links a:hover{color:#f97316}
-.hero{padding:140px 0 60px;text-align:center;background:linear-gradient(180deg,rgba(10,10,11,0.55),var(--bg)),url("photo-bar.jpg") center 35%/cover no-repeat}
-.hero h1{font-size:clamp(3rem,9vw,6rem);line-height:0.95}
-.hero p{max-width:700px;margin:16px auto 0;color:#d4d4d8;font-weight:600}
-.search{max-width:500px;margin:24px auto 0;display:flex;gap:10px}
-.search input{flex:1;padding:14px 18px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.05);color:var(--text);font-weight:600}
-.search input::placeholder{color:var(--muted)}
-section{padding:60px 0;border-top:1px solid var(--border)}
-.song-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:20px}
-.song{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;transition:0.2s}
-.song:hover{transform:translateY(-3px);border-color:rgba(251,191,36,0.25);background:rgba(255,255,255,0.06)}
-.song .title{font-weight:800;font-size:0.98rem}.song .artist{color:var(--muted);font-size:0.85rem;font-weight:600;margin-top:2px}
-.song .tag{font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:5px 10px;border-radius:50px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.2);color:#fcd34d}
-.cat-title{margin-top:54px;font-size:2.2rem}.note{background:linear-gradient(135deg,rgba(251,191,36,0.1),rgba(239,68,68,0.1));border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:18px;text-align:center;color:var(--muted);max-width:800px;margin:40px auto 0}
-.btn{display:inline-block;padding:14px 28px;border-radius:8px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;text-decoration:none}
-.btn-fire{background:var(--grad);color:#0a0a0b}.btn-ghost{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border)}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Song List | Jim &amp; Rob Acoustic Duo</title>
+  <meta name="description" content="What Jim &amp; Rob play: classic rock, modern country, oldies and sing-alongs. 80+ songs, zero backing tracks.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tour.css">
+  <style>
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 2rem; position: sticky; top: 68px; z-index: 5; background: var(--black); padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .tools input {
+      flex: 1 1 260px; min-height: 52px; font: 400 1.05rem/1.4 var(--body); color: var(--bone);
+      background: var(--char-2); border: 2px solid var(--line); border-radius: 0; padding: 0 1em;
+    }
+    .tools input:focus { border-color: var(--red); outline: none; }
+    .tools input::placeholder { color: var(--mute); }
+    .filters { display: flex; gap: 8px; }
+    .filters button {
+      min-height: 52px; padding: 0 1.1em; background: transparent; color: var(--bone-2);
+      border: 2px solid var(--line); font: 800 .85rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer;
+    }
+    .filters button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+    .count { color: var(--mute); font-weight: 700; font-size: .9rem; margin: 0 0 1rem; }
+    .setlist { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: clamp(24px, 4vw, 56px); }
+    .setlist li { break-inside: avoid; display: grid; padding: .7rem 0; border-top: 1px solid var(--line); }
+    .setlist .t { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; }
+    .setlist .a { color: var(--bone-2); font-size: .95rem; }
+    .setlist li[data-group="country"] .a::after { content: " / country"; color: var(--red); font-weight: 700; }
+    .none { color: var(--mute); padding: 1rem 0; }
+    .ask { margin-top: 3rem; border-top: 4px solid var(--red); padding-top: 1.25rem; max-width: 44em; }
+    .ask h3 { font-size: 2rem; margin-bottom: .5rem; }
+    .ask p { color: var(--bone-2); }
+  </style>
 </head>
 <body>
-<header>
-  <div class="container nav-wrapper">
-    <a href="index.html" class="logo">JIM <span>&</span> ROB</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="bio.html">Bio</a></li>
-      <li><a href="songs.html" style="color:#f97316">Song List</a></li>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="wordmark" aria-label="Jim and Rob, home">Jim <span>&amp;</span> Rob</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="nav" id="nav">
       <li><a href="index.html#shows">Shows</a></li>
-      <li><a href="index.html#book">Book</a></li>
+      <li><a href="index.html#watch">Watch</a></li>
+      <li><a href="index.html#duo">The duo</a></li>
+      <li><a href="songs.html" aria-current="page">Song list</a></li>
+      <li><a href="bio.html">Bio</a></li>
+      <li><a href="index.html#book" class="btn btn--red">Book us</a></li>
     </ul>
   </div>
 </header>
-<div class="hero">
-  <div class="container">
-    <div style="color:#fcd34d;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;font-size:0.8rem;margin-bottom:12px">facebook.com/jimandrobacoustic • No backing tracks. Ever.</div>
-    <h1 class="bebas">WHAT WE <span class="grad">PLAY</span></h1>
-    <p>80+ songs — classic rock, modern country, oldies, and the sing-alongs everyone screams. If you don't see it, ask. We probably know it.</p>
-    <div class="search"><input id="search" type="text" placeholder="Search a song or artist... e.g. Cash, Joel, Sweet Caroline"></div>
-  </div>
-</div>
-<section>
-  <div class="container">
-    <h2 class="bebas cat-title">CLASSIC <span class="grad">ROCK & POP</span></h2>
-    <div class="song-grid" id="grid">
-      <div class="song"><div><div class="title">Ramblin' Man</div><div class="artist">Allman Brothers</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Lovin', Touchin', Squeezin'</div><div class="artist">Journey</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Turn the Page</div><div class="artist">Bob Seger</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Praise You</div><div class="artist">Fatboy Slim</div></div><div class="tag">Dance</div></div>
-      <div class="song"><div><div class="title">Who'll Stop the Rain</div><div class="artist">CCR</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Oye Como Va</div><div class="artist">Santana</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Have You Ever Seen the Rain</div><div class="artist">CCR</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Lookin' Out My Back Door</div><div class="artist">CCR</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Jenny 867-5309</div><div class="artist">Tommy Tutone</div></div><div class="tag">80s</div></div>
-      <div class="song"><div><div class="title">Gimme Three Steps</div><div class="artist">Lynyrd Skynyrd</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Blister in the Sun</div><div class="artist">Violent Femmes</div></div><div class="tag">Alt</div></div>
-      <div class="song"><div><div class="title">Piano Man</div><div class="artist">Billy Joel</div></div><div class="tag">Sing-along</div></div>
-      <div class="song"><div><div class="title">Run Around</div><div class="artist">Blues Traveler</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Roadhouse Blues</div><div class="artist">The Doors</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Already Gone</div><div class="artist">Eagles</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Jessie's Girl</div><div class="artist">Rick Springfield</div></div><div class="tag">80s</div></div>
-      <div class="song"><div><div class="title">The Breeze</div><div class="artist">JJ Cale</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">La Bamba</div><div class="artist">Ritchie Valens</div></div><div class="tag">Party</div></div>
-      <div class="song"><div><div class="title">All Star</div><div class="artist">Smash Mouth</div></div><div class="tag">90s</div></div>
-      <div class="song"><div><div class="title">Hands to Yourself</div><div class="artist">Georgia Satellites</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">You May Be Right</div><div class="artist">Billy Joel</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Take It Easy</div><div class="artist">Eagles</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Brown Eyed Girl</div><div class="artist">Van Morrison</div></div><div class="tag">Classic</div></div>
-      <div class="song"><div><div class="title">Working for the Weekend</div><div class="artist">Loverboy</div></div><div class="tag">80s</div></div>
-      <div class="song"><div><div class="title">Sweet Caroline</div><div class="artist">Neil Diamond</div></div><div class="tag">Sing-along</div></div>
-      <div class="song"><div><div class="title">Locomotive Breath</div><div class="artist">Jethro Tull</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Desperado</div><div class="artist">Eagles</div></div><div class="tag">Ballad</div></div>
-      <div class="song"><div><div class="title">Light My Fire</div><div class="artist">The Doors</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Saturday Night's Alright</div><div class="artist">Elton John</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Suzie Q</div><div class="artist">CCR</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Fire and Rain</div><div class="artist">James Taylor</div></div><div class="tag">Classic</div></div>
-      <div class="song"><div><div class="title">Saturday in the Park</div><div class="artist">Chicago</div></div><div class="tag">Classic</div></div>
-      <div class="song"><div><div class="title">Colour My World</div><div class="artist">Chicago</div></div><div class="tag">Classic</div></div>
-      <div class="song"><div><div class="title">Running to Stand Still</div><div class="artist">U2</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Hard to Say I'm Sorry</div><div class="artist">Chicago</div></div><div class="tag">Ballad</div></div>
-      <div class="song"><div><div class="title">Escape (Piña Colada Song)</div><div class="artist">Rupert Holmes</div></div><div class="tag">Yacht Rock</div></div>
-      <div class="song"><div><div class="title">Peaceful Easy Feeling</div><div class="artist">Eagles</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Hotel California</div><div class="artist">Eagles</div></div><div class="tag">Rock</div></div>
-      <div class="song"><div><div class="title">Long December</div><div class="artist">Counting Crows</div></div><div class="tag">90s</div></div>
-      <div class="song"><div><div class="title">Where It's At</div><div class="artist">Beck</div></div><div class="tag">90s</div></div>
-      <div class="song"><div><div class="title">Let It Be</div><div class="artist">The Beatles</div></div><div class="tag">Classic</div></div>
-      <div class="song"><div><div class="title">Rocket Man</div><div class="artist">Elton John</div></div><div class="tag">Classic</div></div>
-      <div class="song"><div><div class="title">Stacy's Mom</div><div class="artist">Fountains of Wayne</div></div><div class="tag">2000s</div></div>
-      <div class="song"><div><div class="title">Tiny Dancer</div><div class="artist">Elton John</div></div><div class="tag">Sing-along</div></div>
-      <div class="song"><div><div class="title">Fast as You</div><div class="artist">Dwight Yoakam</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Pretty Little Lie</div><div class="artist">Blackberry Smoke</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Firecracker</div><div class="artist">Josh Turner</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Good Ol' Boys</div><div class="artist">Waylon Jennings</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Take a Little Ride</div><div class="artist">Jason Aldean</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Real Good Man</div><div class="artist">Tim McGraw</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Trouble</div><div class="artist">Travis Tritt</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Family Tradition</div><div class="artist">Hank Jr.</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Dust on the Bottle</div><div class="artist">David Lee Murphy</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Friends in Low Places</div><div class="artist">Garth Brooks</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Dirt Road Anthem</div><div class="artist">Jason Aldean</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Wagon Wheel</div><div class="artist">Old Crow Medicine Show</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">16 Tons</div><div class="artist">Tennessee Ernie Ford</div></div><div class="tag">Classic Country</div></div>
-      <div class="song"><div><div class="title">Folsom Prison Blues</div><div class="artist">Johnny Cash</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Fire Away</div><div class="artist">Chris Stapleton</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Drink in My Hand</div><div class="artist">Eric Church</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Dock of the Bay</div><div class="artist">Otis Redding</div></div><div class="tag">Soul</div></div>
-      <div class="song"><div><div class="title">Why Don't We Just Dance</div><div class="artist">Josh Turner</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Country Girl</div><div class="artist">Luke Bryan</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Boys 'Round Here</div><div class="artist">Blake Shelton</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Chicken Fried</div><div class="artist">Zac Brown Band</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Cocaine Blues</div><div class="artist">Johnny Cash</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Ring of Fire</div><div class="artist">Johnny Cash</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Ain't My Fault</div><div class="artist">Brothers Osborne</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Guitars, Cadillacs</div><div class="artist">Dwight Yoakam</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Marry for Money</div><div class="artist">Trace Adkins</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Copperhead Road</div><div class="artist">Steve Earle</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Fishing in the Dark</div><div class="artist">Nitty Gritty Dirt Band</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Good Time</div><div class="artist">Alan Jackson</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Chattahoochee</div><div class="artist">Alan Jackson</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Honky Tonk Bar Association</div><div class="artist">Garth Brooks</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">On the Road Again</div><div class="artist">Willie Nelson</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Amarillo by Morning</div><div class="artist">George Strait</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Good Hearted Woman</div><div class="artist">Waylon & Willie</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">When It Rains It Pours</div><div class="artist">Luke Combs</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">What Was I Thinkin'</div><div class="artist">Dierks Bentley</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Somewhere on a Beach</div><div class="artist">Dierks Bentley</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">Just to Be Your Man / Your Man</div><div class="artist">Josh Turner</div></div><div class="tag">Country</div></div>
-      <div class="song"><div><div class="title">I Love This Bar</div><div class="artist">Toby Keith</div></div><div class="tag">Country</div></div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="stamp">No backing tracks. Ever.</span>
+      <h1>What we <span class="red">play</span></h1>
+      <p class="lead">80+ songs: classic rock, modern country, oldies, and the sing-alongs everyone screams. Don't see it? Ask. We probably know it.</p>
     </div>
-    <div style="background:linear-gradient(135deg,rgba(251,191,36,0.1),rgba(239,68,68,0.1));border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:18px;text-align:center;color:var(--muted);max-width:800px;margin:40px auto 0">
-      <strong style="color:#f5f5f4">Don't see your song?</strong> Ask anyway. We take live requests, and if we don't know it, we'll butcher it with confidence.
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="tools">
+        <label class="sr-only" for="search">Search songs</label>
+        <input id="search" type="search" placeholder="Search a song or artist: Cash, Joel, Sweet Caroline">
+        <div class="filters" role="group" aria-label="Filter by style">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="rock" aria-pressed="false">Rock &amp; pop</button>
+          <button type="button" data-f="country" aria-pressed="false">Country</button>
+        </div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="setlist" id="setlist">
+        <li data-group="rock"><span class="t">Ramblin' Man</span><span class="a">Allman Brothers</span></li>
+        <li data-group="rock"><span class="t">Lovin', Touchin', Squeezin'</span><span class="a">Journey</span></li>
+        <li data-group="rock"><span class="t">Turn the Page</span><span class="a">Bob Seger</span></li>
+        <li data-group="rock"><span class="t">Praise You</span><span class="a">Fatboy Slim</span></li>
+        <li data-group="rock"><span class="t">Who'll Stop the Rain</span><span class="a">CCR</span></li>
+        <li data-group="rock"><span class="t">Oye Como Va</span><span class="a">Santana</span></li>
+        <li data-group="rock"><span class="t">Have You Ever Seen the Rain</span><span class="a">CCR</span></li>
+        <li data-group="rock"><span class="t">Lookin' Out My Back Door</span><span class="a">CCR</span></li>
+        <li data-group="rock"><span class="t">Jenny 867-5309</span><span class="a">Tommy Tutone</span></li>
+        <li data-group="rock"><span class="t">Gimme Three Steps</span><span class="a">Lynyrd Skynyrd</span></li>
+        <li data-group="rock"><span class="t">Blister in the Sun</span><span class="a">Violent Femmes</span></li>
+        <li data-group="rock"><span class="t">Piano Man</span><span class="a">Billy Joel</span></li>
+        <li data-group="rock"><span class="t">Run Around</span><span class="a">Blues Traveler</span></li>
+        <li data-group="rock"><span class="t">Roadhouse Blues</span><span class="a">The Doors</span></li>
+        <li data-group="rock"><span class="t">Already Gone</span><span class="a">Eagles</span></li>
+        <li data-group="rock"><span class="t">Jessie's Girl</span><span class="a">Rick Springfield</span></li>
+        <li data-group="rock"><span class="t">The Breeze</span><span class="a">JJ Cale</span></li>
+        <li data-group="rock"><span class="t">La Bamba</span><span class="a">Ritchie Valens</span></li>
+        <li data-group="rock"><span class="t">All Star</span><span class="a">Smash Mouth</span></li>
+        <li data-group="rock"><span class="t">Hands to Yourself</span><span class="a">Georgia Satellites</span></li>
+        <li data-group="rock"><span class="t">You May Be Right</span><span class="a">Billy Joel</span></li>
+        <li data-group="rock"><span class="t">Take It Easy</span><span class="a">Eagles</span></li>
+        <li data-group="rock"><span class="t">Brown Eyed Girl</span><span class="a">Van Morrison</span></li>
+        <li data-group="rock"><span class="t">Working for the Weekend</span><span class="a">Loverboy</span></li>
+        <li data-group="rock"><span class="t">Sweet Caroline</span><span class="a">Neil Diamond</span></li>
+        <li data-group="rock"><span class="t">Locomotive Breath</span><span class="a">Jethro Tull</span></li>
+        <li data-group="rock"><span class="t">Desperado</span><span class="a">Eagles</span></li>
+        <li data-group="rock"><span class="t">Light My Fire</span><span class="a">The Doors</span></li>
+        <li data-group="rock"><span class="t">Saturday Night's Alright</span><span class="a">Elton John</span></li>
+        <li data-group="rock"><span class="t">Suzie Q</span><span class="a">CCR</span></li>
+        <li data-group="rock"><span class="t">Fire and Rain</span><span class="a">James Taylor</span></li>
+        <li data-group="rock"><span class="t">Saturday in the Park</span><span class="a">Chicago</span></li>
+        <li data-group="rock"><span class="t">Colour My World</span><span class="a">Chicago</span></li>
+        <li data-group="rock"><span class="t">Running to Stand Still</span><span class="a">U2</span></li>
+        <li data-group="rock"><span class="t">Hard to Say I'm Sorry</span><span class="a">Chicago</span></li>
+        <li data-group="rock"><span class="t">Escape (Piña Colada Song)</span><span class="a">Rupert Holmes</span></li>
+        <li data-group="rock"><span class="t">Peaceful Easy Feeling</span><span class="a">Eagles</span></li>
+        <li data-group="rock"><span class="t">Hotel California</span><span class="a">Eagles</span></li>
+        <li data-group="rock"><span class="t">Long December</span><span class="a">Counting Crows</span></li>
+        <li data-group="rock"><span class="t">Where It's At</span><span class="a">Beck</span></li>
+        <li data-group="rock"><span class="t">Let It Be</span><span class="a">The Beatles</span></li>
+        <li data-group="rock"><span class="t">Rocket Man</span><span class="a">Elton John</span></li>
+        <li data-group="rock"><span class="t">Stacy's Mom</span><span class="a">Fountains of Wayne</span></li>
+        <li data-group="rock"><span class="t">Tiny Dancer</span><span class="a">Elton John</span></li>
+        <li data-group="country"><span class="t">Fast as You</span><span class="a">Dwight Yoakam</span></li>
+        <li data-group="country"><span class="t">Pretty Little Lie</span><span class="a">Blackberry Smoke</span></li>
+        <li data-group="country"><span class="t">Firecracker</span><span class="a">Josh Turner</span></li>
+        <li data-group="country"><span class="t">Good Ol' Boys</span><span class="a">Waylon Jennings</span></li>
+        <li data-group="country"><span class="t">Take a Little Ride</span><span class="a">Jason Aldean</span></li>
+        <li data-group="country"><span class="t">Real Good Man</span><span class="a">Tim McGraw</span></li>
+        <li data-group="country"><span class="t">Trouble</span><span class="a">Travis Tritt</span></li>
+        <li data-group="country"><span class="t">Family Tradition</span><span class="a">Hank Jr.</span></li>
+        <li data-group="country"><span class="t">Dust on the Bottle</span><span class="a">David Lee Murphy</span></li>
+        <li data-group="country"><span class="t">Friends in Low Places</span><span class="a">Garth Brooks</span></li>
+        <li data-group="country"><span class="t">Dirt Road Anthem</span><span class="a">Jason Aldean</span></li>
+        <li data-group="country"><span class="t">Wagon Wheel</span><span class="a">Old Crow Medicine Show</span></li>
+        <li data-group="country"><span class="t">16 Tons</span><span class="a">Tennessee Ernie Ford</span></li>
+        <li data-group="country"><span class="t">Folsom Prison Blues</span><span class="a">Johnny Cash</span></li>
+        <li data-group="country"><span class="t">Fire Away</span><span class="a">Chris Stapleton</span></li>
+        <li data-group="country"><span class="t">Drink in My Hand</span><span class="a">Eric Church</span></li>
+        <li data-group="rock"><span class="t">Dock of the Bay</span><span class="a">Otis Redding</span></li>
+        <li data-group="country"><span class="t">Why Don't We Just Dance</span><span class="a">Josh Turner</span></li>
+        <li data-group="country"><span class="t">Country Girl</span><span class="a">Luke Bryan</span></li>
+        <li data-group="country"><span class="t">Boys 'Round Here</span><span class="a">Blake Shelton</span></li>
+        <li data-group="country"><span class="t">Chicken Fried</span><span class="a">Zac Brown Band</span></li>
+        <li data-group="country"><span class="t">Cocaine Blues</span><span class="a">Johnny Cash</span></li>
+        <li data-group="country"><span class="t">Ring of Fire</span><span class="a">Johnny Cash</span></li>
+        <li data-group="country"><span class="t">Ain't My Fault</span><span class="a">Brothers Osborne</span></li>
+        <li data-group="country"><span class="t">Guitars, Cadillacs</span><span class="a">Dwight Yoakam</span></li>
+        <li data-group="country"><span class="t">Marry for Money</span><span class="a">Trace Adkins</span></li>
+        <li data-group="country"><span class="t">Copperhead Road</span><span class="a">Steve Earle</span></li>
+        <li data-group="country"><span class="t">Fishing in the Dark</span><span class="a">Nitty Gritty Dirt Band</span></li>
+        <li data-group="country"><span class="t">Good Time</span><span class="a">Alan Jackson</span></li>
+        <li data-group="country"><span class="t">Chattahoochee</span><span class="a">Alan Jackson</span></li>
+        <li data-group="country"><span class="t">Honky Tonk Bar Association</span><span class="a">Garth Brooks</span></li>
+        <li data-group="country"><span class="t">On the Road Again</span><span class="a">Willie Nelson</span></li>
+        <li data-group="country"><span class="t">Amarillo by Morning</span><span class="a">George Strait</span></li>
+        <li data-group="country"><span class="t">Good Hearted Woman</span><span class="a">Waylon & Willie</span></li>
+        <li data-group="country"><span class="t">When It Rains It Pours</span><span class="a">Luke Combs</span></li>
+        <li data-group="country"><span class="t">What Was I Thinkin'</span><span class="a">Dierks Bentley</span></li>
+        <li data-group="country"><span class="t">Somewhere on a Beach</span><span class="a">Dierks Bentley</span></li>
+        <li data-group="country"><span class="t">Just to Be Your Man / Your Man</span><span class="a">Josh Turner</span></li>
+        <li data-group="country"><span class="t">I Love This Bar</span><span class="a">Toby Keith</span></li>
+      </ul>
+      <p class="none" id="none" hidden>Not on the list yet. Ask us anyway, we take requests.</p>
+
+      <div class="ask">
+        <h3>Don't see your song?</h3>
+        <p>Ask anyway. We take live requests, and if we don't know it, we'll butcher it with confidence.</p>
+      </div>
     </div>
-    <div style="text-align:center;margin-top:40px"><a href="bio.html" class="btn btn-ghost">Meet Jim & Rob</a><a href="index.html#book" class="btn btn-fire" style="margin-left:10px">Book The Duo</a></div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Want these in your room?</h2>
+      <p>Bars, brew houses, patios and private parties across Wisconsin.</p>
+      <a href="index.html#book" class="btn">Book the duo</a>
+      <a href="bio.html" class="btn">Meet Jim &amp; Rob</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a href="index.html" class="wordmark">Jim <span>&amp;</span> Rob</a>
+      <p style="margin:.5rem 0 0">Acoustic duo. Live &amp; raw across Wisconsin.</p>
+    </div>
+    <p style="margin:0"><a href="tel:+13099228098">309-922-8098</a> &nbsp;/&nbsp; <a href="https://www.facebook.com/jimandrobacoustic" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="fine">&copy; 2026 Jim &amp; Rob Acoustic Duo. Cheaper than therapy.</p>
   </div>
-</section>
+</footer>
+
+<script src="js/site.js"></script>
 <script>
-const search=document.getElementById('search');const songs=document.querySelectorAll('.song');
-search.addEventListener('input',()=>{const q=search.value.toLowerCase();songs.forEach(s=>{const txt=s.innerText.toLowerCase();s.style.display=txt.includes(q)?'flex':'none';});});
+  const songs = [...document.querySelectorAll('#setlist li')];
+  const search = document.getElementById('search'), count = document.getElementById('count'), none = document.getElementById('none');
+  const buttons = [...document.querySelectorAll('.filters button')];
+  let filter = 'all';
+  function update() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    songs.forEach(li => {
+      const ok = (filter === 'all' || li.dataset.group === filter) && li.textContent.toLowerCase().includes(q);
+      li.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = `${shown} song${shown === 1 ? '' : 's'}`;
+    none.hidden = shown > 0;
+  }
+  search.addEventListener('input', update);
+  buttons.forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    update();
+  }));
+  update();
 </script>
-<footer style="padding:40px 0;text-align:center;color:#a1a1aa;border-top:1px solid rgba(255,255,255,0.09)"><a href="index.html" class="logo">JIM <span>&</span> ROB</a><p style="margin-top:10px"><a href="https://www.facebook.com/jimandrobacoustic" style="color:#d4d4d8;text-decoration:none">facebook.com/jimandrobacoustic</a> • 309-922-8098</p></footer>
 </body>
 </html>

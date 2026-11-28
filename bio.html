@@ -1,115 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bio | Jim & Rob Acoustic Duo</title>
-<link rel="icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0a0b;--bg2:#121214;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.09);--text:#f5f5f4;--muted:#a1a1aa;--grad:linear-gradient(90deg,#fbbf24,#f97316,#ef4444)}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.7}
-.container{max-width:1100px;margin:0 auto;padding:0 20px}.bebas{font-family:'Bebas Neue',sans-serif}.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(10,10,11,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-wrapper{display:flex;justify-content:space-between;align-items:center}.logo{font-family:'Bebas Neue';font-size:1.8rem;color:var(--text);text-decoration:none}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav-links{display:flex;gap:24px;list-style:none}.nav-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.12em}
-.nav-links a:hover{color:#f97316}
-.hero{padding:140px 0 70px;text-align:center;background:linear-gradient(180deg,rgba(10,10,11,0.6),var(--bg)),url("hero.jpg") center 30%/cover no-repeat}
-.hero h1{font-size:clamp(3.5rem,10vw,6.5rem);line-height:0.95}.hero p{max-width:640px;margin:18px auto 0;color:#d4d4d8;font-weight:600;font-size:1.15rem}
-.btn{display:inline-block;padding:14px 28px;border-radius:8px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;text-decoration:none;transition:0.25s}
-.btn-fire{background:var(--grad);color:#0a0a0b;box-shadow:0 0 35px rgba(249,115,22,0.35)}.btn-ghost{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border)}.btn:hover{transform:translateY(-3px)}
-section{padding:80px 0;border-top:1px solid var(--border)}.kicker{color:#fcd34d;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;font-size:0.8rem;margin-bottom:12px}
-.bio-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:start}.bio-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}.bio-card h3{font-size:2rem;margin-bottom:6px}.bio-card .meta{color:var(--muted);font-weight:700;font-size:0.9rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em}
-.bio-img{border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.5)}.bio-img img{width:100%;display:block;object-fit:cover}
-.timeline{margin-top:40px;display:grid;gap:18px}.tl{display:grid;grid-template-columns:90px 1fr;gap:18px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:18px}.tl .year{font-family:'Bebas Neue';font-size:1.6rem;color:#fbbf24}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.strip .ph{border-radius:12px;overflow:hidden;border:1px solid var(--border);aspect-ratio:4/3}.strip .ph img{width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.bio-grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio | Jim &amp; Rob Acoustic Duo</title>
+  <meta name="description" content="The (mostly true) story of Jim &amp; Rob: a Milwaukee piano man and a Madison upright bass player. 2026 WAMI Award nominees.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tour.css">
+  <style>
+    .story .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .story h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 1.75rem; }
+    .story p { color: var(--bone-2); font-size: 1.08rem; }
+    .story strong { color: var(--bone); }
+    .people { display: grid; gap: 2rem; margin-top: 2.5rem; }
+    .people h3 { font-size: 2.4rem; }
+    .people .meta { font: 800 .8rem/1.5 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--red); margin: .2rem 0 .75rem; }
+    .side { display: grid; gap: 28px; }
+    .side img { width: 100%; object-fit: cover; }
+    .facts { background: var(--char-2); padding: 1.5rem; }
+    .facts h3 { font-size: 1.8rem; margin-bottom: .75rem; }
+    .facts ul { list-style: none; margin: 0; padding: 0; }
+    .facts li { padding: .55rem 0; border-top: 1px solid var(--line); font-weight: 700; }
+    .facts li:first-child { border-top: 0; }
+
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+    .timeline li:last-child { border-bottom: 1px solid var(--line); }
+    .timeline .yr { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; color: var(--red); }
+    .timeline p { margin: 0; color: var(--bone-2); font-size: 1.08rem; }
+    .timeline strong { color: var(--bone); }
+
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.5vw, 16px); }
+    .shots img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+    @media (max-width: 880px) {
+      .story .wrap { grid-template-columns: 1fr; }
+      .side { grid-template-columns: 1fr 1fr; }
+      .side .facts { grid-column: 1 / -1; }
+      .shots { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .timeline li { grid-template-columns: 1fr; gap: .4rem; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="container nav-wrapper">
-    <a href="index.html" class="logo">JIM <span>&</span> ROB</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="bio.html" style="color:#f97316">Bio</a></li>
-      <li><a href="songs.html">Song List</a></li>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="wordmark" aria-label="Jim and Rob, home">Jim <span>&amp;</span> Rob</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="nav" id="nav">
       <li><a href="index.html#shows">Shows</a></li>
-      <li><a href="index.html#book">Book</a></li>
+      <li><a href="index.html#watch">Watch</a></li>
+      <li><a href="index.html#duo">The duo</a></li>
+      <li><a href="songs.html">Song list</a></li>
+      <li><a href="bio.html" aria-current="page">Bio</a></li>
+      <li><a href="index.html#book" class="btn btn--red">Book us</a></li>
     </ul>
   </div>
 </header>
-<div class="hero">
-  <div class="container">
-    <div class="kicker">// Two guys, one questionable life decision</div>
-    <h1 class="bebas">THE <span class="grad">NOT-SO-SERIOUS</span> BIO</h1>
-    <p>College degrees. Decades of bar gigs. One upright bass that doesn't fit in any car. Somehow it works.</p>
-    <div style="margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-      <a href="https://www.facebook.com/jimandrobacoustic" target="_blank" class="btn btn-fire">facebook.com/jimandrobacoustic</a>
-      <a href="songs.html" class="btn btn-ghost">What We Play →</a>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="stamp">Mostly true</span>
+      <h1>The not-so-<br><span class="red">serious bio</span></h1>
+      <p class="lead">College degrees. Decades of bar gigs. One upright bass that doesn't fit in any car. Somehow it works.</p>
+      <div class="ctas">
+        <a href="songs.html" class="btn btn--red">What we play</a>
+        <a href="https://www.facebook.com/jimandrobacoustic" target="_blank" rel="noopener" class="btn">Find us on Facebook</a>
+      </div>
     </div>
-  </div>
-</div>
-<section>
-  <div class="container bio-grid">
+  </section>
+
+  <section class="section story">
+    <div class="wrap">
+      <div>
+        <h2>Educated. Experienced. <span class="red">Still not famous.</span></h2>
+        <p>Jim is from Milwaukee. Rob is from Madison. On paper, that should have been a rivalry. In reality, it was just two college-educated musicians who'd spent decades in bands, taught way too many private lessons, and still genuinely love playing for a room full of strangers.</p>
+        <p>Jim went to <strong>Judson University</strong>: piano major, vocal cords included. Rob went to <strong>UW-Whitewater</strong>: bass in hand, low end in heart. Both have been in bands since they should have been doing homework.</p>
+        <p>They met the honest way, in a band literally called <strong>&ldquo;Your Mom Band&rdquo;</strong> out of Madison in 2019. Jim joined on keys. Rob was already holding down bass guitar, trying to make it sound respectable. They liked the harmony, liked the hang, and a couple of years later thought: why not strip it down to piano, upright bass, and two guys who can actually sing?</p>
+
+        <div class="people">
+          <div class="block">
+            <h3>Jim Carlson</h3>
+            <div class="meta">Milwaukee / Piano, vocals / Judson University</div>
+            <p>Teaches piano privately (patiently), plays in <strong>Suzie and the Detonators</strong> out of Sheboygan, and can pull off Billy Joel without an apology. Knows every lyric you forgot you knew. Brings the keyboard, the high harmonies and the dad jokes.</p>
+          </div>
+          <div class="block">
+            <h3>Rob</h3>
+            <div class="meta">Madison / Upright bass, bass guitar, vocals / UW-Whitewater</div>
+            <p>Teaches bass privately, plays in several groups including <strong>Janna and the Junkyard Dawg</strong>, and owns an upright bass that is taller than your refrigerator. Brings the low end, the grit, and the reason people dance. Yes, he slaps it.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <img src="photo-duo.jpg" alt="Jim and Rob posing with the upright bass" class="print tilt-r">
+        <img src="photo-bar.jpg" alt="Jim and Rob playing a packed bar" class="print tilt-l" loading="lazy">
+        <div class="facts">
+          <h3>Fast facts</h3>
+          <ul>
+            <li>Both college-educated musicians</li>
+            <li>Jim teaches piano. Rob teaches bass.</li>
+            <li>Decades in bands, each</li>
+            <li>2026 WAMI Award nominees</li>
+            <li>Southeastern Wisconsin and beyond</li>
+            <li>Zero backing tracks. All live.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--char">
+    <div class="wrap">
+      <div class="section-head"><h2>How we <span class="red">got here</span></h2></div>
+      <ol class="timeline">
+        <li><span class="yr">2019</span><p><strong>Your Mom Band</strong>, Madison. Jim joins. Rob is already there on bass guitar. Immediate musical bromance.</p></li>
+        <li><span class="yr">2021&ndash;22</span><p>Duo shows start. No tracks. No net. Just piano, upright and two mics. Bars, patios, senior communities: if there's a corner, they'll play it.</p></li>
+        <li><span class="yr">2026</span><p>Nominated for a <strong>WAMI Award</strong> (Wisconsin Area Music Industry). Still acting surprised about it. Still cheaper than therapy.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Live <span class="red">in the wild</span></h2></div>
+      <div class="shots">
+        <img src="gallery-1.jpg" alt="Jim and Rob with the upright bass at a venue" loading="lazy">
+        <img src="gallery-2.jpg" alt="Rob on upright bass and Jim at the keys against a stone wall" loading="lazy">
+        <img src="gallery-4.jpg" alt="Jim singing at the keys at an outdoor show" loading="lazy">
+        <img src="gallery-3.jpg" alt="Rob playing the upright bass in a blue-lit room" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Come see us</h2>
+      <p>Catch a show, or bring us to your room.</p>
+      <a href="index.html#shows" class="btn">See upcoming shows</a>
+      <a href="index.html#book" class="btn">Book the duo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
     <div>
-      <div class="kicker">// How this started</div>
-      <h2 class="bebas" style="font-size:3.2rem;line-height:0.95">EDUCATED. <br>EXPERIENCED. <br><span class="grad">STILL NOT FAMOUS.</span></h2>
-      <p style="margin-top:22px;color:var(--muted);font-size:1.05rem">Jim is from Milwaukee. Rob is from Madison. On paper, that should have been a rivalry. In reality, it was just two college-educated musicians who'd spent decades in bands, taught way too many private lessons, and still genuinely love playing for a room full of strangers.</p>
-      <p style="margin-top:18px;color:var(--muted)">Jim went to <strong style="color:var(--text)">Judson University</strong> — piano major, vocal chords included. Rob went to <strong style="color:var(--text)">UW-Whitewater</strong> — bass in hand, low end in heart. Both have been in bands since they should have been doing homework.</p>
-      <p style="margin-top:18px;color:var(--muted)">They met the honest way: in a band literally called <strong style="color:var(--text)">"Your Mom Band"</strong> out of Madison in 2019. Jim joined on keys. Rob was already holding down bass guitar, trying to make it sound respectable. They liked the harmony, liked the hang, and a couple years later thought — why not strip it down to piano, upright bass, and two guys who can actually sing?</p>
-      <div class="bio-card" style="margin-top:30px">
-        <h3 class="bebas">JIM <span class="grad">CARLSON</span></h3>
-        <div class="meta">Milwaukee • Piano, Vocals • Judson University</div>
-        <p style="color:var(--muted)">Teaches piano privately (patiently), plays in <strong style="color:var(--text)">Suzie and the Detonators</strong> out of Sheboygan, and can pull off Billy Joel without an apology. Knows every lyric you forgot you knew. Brings the keyboard, the high harmonies, and the dad jokes.</p>
-      </div>
-      <div class="bio-card" style="margin-top:18px">
-        <h3 class="bebas">ROB</h3>
-        <div class="meta">Madison • Upright Bass / Bass Guitar, Vocals • UW-Whitewater</div>
-        <p style="color:var(--muted)">Teaches bass privately, plays in several groups including <strong style="color:var(--text)">Janna and the Junkyard Dawg</strong>, and owns an upright bass that is taller than your refrigerator. Brings the low end, the grit, and the reason people dance. Yes, he slaps it.</p>
-      </div>
-      <div style="margin-top:28px" class="timeline">
-        <div class="tl"><div class="year">2019</div><div><strong>Your Mom Band</strong> — Madison. Jim joins. Rob is already there on bass guitar. Immediate musical bromance.</div></div>
-        <div class="tl"><div class="year">2021-22</div><div>Duo shows start. No tracks. No net. Just piano, upright, and two mics. Bars, patios, senior communities — if there's a corner, they'll play it.</div></div>
-        <div class="tl"><div class="year">2026</div><div>Nominated for a <strong>WAMI Award</strong> (Wisconsin Area Music Industry). Still acting surprised about it. Still cheaper than therapy.</div></div>
-      </div>
+      <a href="index.html" class="wordmark">Jim <span>&amp;</span> Rob</a>
+      <p style="margin:.5rem 0 0">Acoustic duo. Live &amp; raw across Wisconsin.</p>
     </div>
-    <div>
-      <div class="bio-img"><img src="photo-duo.jpg" alt="Jim and Rob posing with upright bass"></div>
-      <div class="bio-img" style="margin-top:18px;transform:rotate(-1deg)"><img src="photo-bar.jpg" alt="Jim and Rob performing in packed bar"></div>
-      <div class="bio-card" style="margin-top:18px;background:linear-gradient(135deg,rgba(251,191,36,0.12),rgba(239,68,68,0.12))">
-        <h4 class="bebas" style="font-size:1.4rem">FAST FACTS</h4>
-        <ul style="margin-top:10px;list-style:none;color:var(--muted);display:grid;gap:6px;font-size:0.95rem">
-          <li>🎓 Both college-educated musicians</li>
-          <li>🎹 Jim: Piano lessons • Rob: Bass lessons</li>
-          <li>🎸 Decades in bands each</li>
-          <li>🏆 2026 WAMI Award Nominees</li>
-          <li>📍 SE Wisconsin + beyond</li>
-          <li>🔊 Zero backing tracks. All live.</li>
-        </ul>
-      </div>
-    </div>
+    <p style="margin:0"><a href="tel:+13099228098">309-922-8098</a> &nbsp;/&nbsp; <a href="https://www.facebook.com/jimandrobacoustic" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="fine">&copy; 2026 Jim &amp; Rob Acoustic Duo. Cheaper than therapy.</p>
   </div>
-  <div class="container">
-    <div class="kicker" style="margin-top:70px">// Proof we actually play out</div>
-    <h3 class="bebas" style="font-size:2.2rem">LIVE <span class="grad">IN THE WILD</span></h3>
-    <div class="strip">
-      <div class="ph"><img src="gallery-1.jpg" alt="live"></div>
-      <div class="ph"><img src="gallery-2.jpg" alt="live"></div>
-      <div class="ph"><img src="gallery-4.jpg" alt="live"></div>
-      <div class="ph"><img src="gallery-3.jpg" alt="live"></div>
-      <div class="ph"><img src="hero.jpg" alt="live"></div>
-      <div class="ph"><img src="live-tonight.jpg" alt="live"></div>
-    </div>
-    <div style="margin-top:30px;text-align:center">
-      <a href="index.html#shows" class="btn btn-ghost">See Where We're Playing Next</a>
-      <a href="songs.html" class="btn btn-fire" style="margin-left:10px">See Our Songs</a>
-    </div>
-  </div>
-</section>
-<footer style="padding:50px 0;text-align:center;color:var(--muted);border-top:1px solid var(--border)">
-  <a href="index.html" class="logo">JIM <span>&</span> ROB</a>
-  <p style="margin-top:10px"><a href="https://www.facebook.com/jimandrobacoustic" style="color:#d4d4d8;text-decoration:none">facebook.com/jimandrobacoustic</a> • 309-922-8098</p>
 </footer>
+
+<script src="js/site.js"></script>
 </body>
 </html>
