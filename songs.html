@@ -39,6 +39,15 @@
     .ask { margin-top: 3rem; border-top: 4px solid var(--red); padding-top: 1.25rem; max-width: 44em; }
     .ask h3 { font-size: 2rem; margin-bottom: .5rem; }
     .ask p { color: var(--bone-2); }
+    .setlist li[data-clip] { grid-template-columns: 1fr auto auto; }
+    .setlist li[data-clip] .req { grid-column: 3; }
+    .play { grid-column: 2; grid-row: 1 / span 2; min-height: 40px; padding: 0 .8em; background: var(--red); color: #fff; border: 2px solid var(--red); font: 800 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+    .play:hover, .play:focus-visible { background: #fff; color: var(--red); }
+    .clip-box { padding: 0; border: 4px solid var(--bone); background: #000; width: min(92vw, 720px); }
+    .clip-box::backdrop { background: rgba(0,0,0,.8); }
+    .clip-box video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .clip-box .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--black); color: var(--bone); font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+    .clip-box .bar button { min-height: 40px; padding: 0 1em; background: transparent; color: var(--bone); border: 2px solid var(--bone); font: 800 .75rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
     .ask .form { margin-top: 1.25rem; background: var(--char-2); }
   </style>
 </head>
@@ -79,7 +88,7 @@
           <button type="button" data-f="country" aria-pressed="false">Country</button>
         </div>
       </div>
-      <p class="count" id="count" aria-live="polite"></p>
+      <p class="count"><span id="count" aria-live="polite"></span><span id="clipNote" hidden> &nbsp;/&nbsp; Hit <strong>Play</strong> to hear us do it live</span></p>
       <ul class="setlist" id="setlist">
         <li data-group="rock"><span class="t">Ramblin' Man</span><span class="a">Allman Brothers</span></li>
         <li data-group="rock"><span class="t">Lovin', Touchin', Squeezin'</span><span class="a">Journey</span></li>
@@ -95,10 +104,10 @@
         <li data-group="rock"><span class="t">Piano Man</span><span class="a">Billy Joel</span></li>
         <li data-group="rock"><span class="t">Run Around</span><span class="a">Blues Traveler</span></li>
         <li data-group="rock"><span class="t">Roadhouse Blues</span><span class="a">The Doors</span></li>
-        <li data-group="rock"><span class="t">Already Gone</span><span class="a">Eagles</span></li>
+        <li data-group="rock" data-clip="clips/already-gone.mp4"><span class="t">Already Gone</span><span class="a">Eagles</span></li>
         <li data-group="rock"><span class="t">Jessie's Girl</span><span class="a">Rick Springfield</span></li>
         <li data-group="rock"><span class="t">The Breeze</span><span class="a">JJ Cale</span></li>
-        <li data-group="rock"><span class="t">La Bamba</span><span class="a">Ritchie Valens</span></li>
+        <li data-group="rock" data-clip="clips/la-bamba.mp4"><span class="t">La Bamba</span><span class="a">Ritchie Valens</span></li>
         <li data-group="rock"><span class="t">All Star</span><span class="a">Smash Mouth</span></li>
         <li data-group="rock"><span class="t">Hands to Yourself</span><span class="a">Georgia Satellites</span></li>
         <li data-group="rock"><span class="t">You May Be Right</span><span class="a">Billy Joel</span></li>
@@ -125,6 +134,7 @@
         <li data-group="rock"><span class="t">Rocket Man</span><span class="a">Elton John</span></li>
         <li data-group="rock"><span class="t">Stacy's Mom</span><span class="a">Fountains of Wayne</span></li>
         <li data-group="rock"><span class="t">Tiny Dancer</span><span class="a">Elton John</span></li>
+        <li data-group="rock" data-clip="clips/we-can-work-it-out.mp4"><span class="t">We Can Work It Out</span><span class="a">The Beatles</span></li>
         <li data-group="country"><span class="t">Fast as You</span><span class="a">Dwight Yoakam</span></li>
         <li data-group="country"><span class="t">Pretty Little Lie</span><span class="a">Blackberry Smoke</span></li>
         <li data-group="country"><span class="t">Firecracker</span><span class="a">Josh Turner</span></li>
@@ -138,7 +148,7 @@
         <li data-group="country"><span class="t">Dirt Road Anthem</span><span class="a">Jason Aldean</span></li>
         <li data-group="country"><span class="t">Wagon Wheel</span><span class="a">Old Crow Medicine Show</span></li>
         <li data-group="country"><span class="t">16 Tons</span><span class="a">Tennessee Ernie Ford</span></li>
-        <li data-group="country"><span class="t">Folsom Prison Blues</span><span class="a">Johnny Cash</span></li>
+        <li data-group="country" data-clip="clips/folsom-prison-blues.mp4"><span class="t">Folsom Prison Blues</span><span class="a">Johnny Cash</span></li>
         <li data-group="country"><span class="t">Fire Away</span><span class="a">Chris Stapleton</span></li>
         <li data-group="country"><span class="t">Drink in My Hand</span><span class="a">Eric Church</span></li>
         <li data-group="rock"><span class="t">Dock of the Bay</span><span class="a">Otis Redding</span></li>
@@ -193,6 +203,11 @@
   </section>
 </main>
 
+<dialog class="clip-box" id="clipBox" aria-labelledby="clipTitle">
+  <video id="clipVideo" controls playsinline preload="none"></video>
+  <div class="bar"><span id="clipTitle"></span><button type="button" id="clipClose">Close</button></div>
+</dialog>
+
 <footer class="site-footer">
   <div class="wrap">
     <div>
@@ -233,8 +248,27 @@
       reqSong.scrollIntoView({ behavior: 'smooth', block: 'center' });
       reqSong.focus({ preventScroll: true });
     });
+    if (li.dataset.clip) {
+      const p = document.createElement('button');
+      p.type = 'button'; p.className = 'play'; p.textContent = '▶ Play';
+      p.setAttribute('aria-label', `Play a live clip of ${title}`);
+      p.addEventListener('click', () => openClip(li.dataset.clip, title));
+      li.append(p);
+    }
     li.append(b);
   });
+
+  // Live clip player: songs with data-clip="clips/name.mp4" get a Play button (poster: same name .jpg)
+  const box = document.getElementById('clipBox'), vid = document.getElementById('clipVideo');
+  function openClip(src, title) {
+    vid.src = src; vid.poster = src.replace(/\.mp4$/, '.jpg');
+    document.getElementById('clipTitle').textContent = title + ', live';
+    box.showModal(); vid.play().catch(() => {});
+  }
+  box.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  document.getElementById('clipClose').addEventListener('click', () => box.close());
+  document.getElementById('clipNote').hidden = !songs.some(li => li.dataset.clip);
   buttons.forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.f;
     buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
