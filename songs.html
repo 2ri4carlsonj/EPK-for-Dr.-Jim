@@ -206,7 +206,7 @@
           <input type="hidden" name="_subject" value="Song request from jimandrobacoustic.com">
           <label>Song<input type="text" name="song" id="reqSong" required placeholder="Piano Man"></label>
           <div class="row">
-            <label>Which show?<input type="text" name="show" placeholder="Dec 19, Cousins in Plain"></label>
+            <label>Which show?<select name="show" id="reqShow"><option value="Any show">Any show</option></select></label>
             <label>Your name<input type="text" name="name" autocomplete="name" placeholder="Optional"></label>
           </div>
           <button type="submit" class="btn btn--red">Send the request</button>
@@ -279,6 +279,26 @@
     }
     li.append(b);
   });
+
+  // Show picker: fill from the gig list on the home page. Value starts with YYYY-MM-DD so the gig-day request sheet can sort by show.
+  fetch('index.html').then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const pick = document.getElementById('reqShow');
+    doc.querySelectorAll('.gig').forEach(g => {
+      const [y, m, d] = g.dataset.date.split('-').map(Number);
+      if (new Date(y, m - 1, d) < today) return;
+      const when = g.querySelector('time').firstChild.textContent.trim();
+      const day = g.querySelector('time small').textContent.slice(0, 3);
+      const venue = g.querySelector('.where').firstChild.textContent.trim();
+      const town = g.querySelector('.where span').textContent.split(',').pop().trim();
+      const o = document.createElement('option');
+      o.value = `${g.dataset.date} | ${venue}, ${town}`;
+      o.textContent = `${day} ${when}: ${venue}, ${town}`;
+      pick.append(o);
+    });
+    if (pick.options.length > 1) pick.selectedIndex = 1; // default to the next show
+  }).catch(() => {});
 
   // Live clip player: songs with data-clip="clips/name.mp4" get a Play button (poster: same name .jpg)
   const box = document.getElementById('clipBox'), vid = document.getElementById('clipVideo');
