@@ -26,6 +26,9 @@
     .hero h1 .red { display: block; }
     .hero .lead { margin: 1.5rem 0 2rem; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn--req { flex-basis: 100%; justify-content: space-between; background: #ffc21a; border-color: #ffc21a; color: #0e0d0c; }
+    .btn--req:hover, .btn--req:focus-visible { background: #fff; border-color: #fff; color: #0e0d0c; }
+    .btn--req small { font: 700 .78rem/1.2 var(--body); text-transform: none; letter-spacing: 0; opacity: .8; }
     .hero-photo { position: relative; margin: 0; }
     .hero-photo img {
       width: 100%; aspect-ratio: 4 / 4.3; object-fit: cover; object-position: center 30%;
@@ -171,6 +174,7 @@
             <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             Watch 35 seconds
           </a>
+          <a href="songs.html#songs" class="btn btn--req">&#9835; Request a song for our next show <small>Pick from 80+ &rarr;</small></a>
         </div>
       </div>
       <figure class="hero-photo">
