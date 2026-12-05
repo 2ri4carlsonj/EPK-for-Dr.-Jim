@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tour.css">
+  <link rel="stylesheet" href="css/tour.css?v=3">
   <style>
     .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 2rem; position: sticky; top: 68px; z-index: 5; background: var(--black); padding: 14px 0; border-bottom: 1px solid var(--line); }
     .tools input {
@@ -28,7 +28,10 @@
     .filters button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
     .count { color: var(--mute); font-weight: 700; font-size: .9rem; margin: 0 0 1rem; }
     .setlist { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: clamp(24px, 4vw, 56px); }
-    .setlist li { break-inside: avoid; display: grid; padding: .7rem 0; border-top: 1px solid var(--line); }
+    .setlist li { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: .7rem 0; border-top: 1px solid var(--line); }
+    .setlist .t, .setlist .a { grid-column: 1; }
+    .req { grid-column: 2; grid-row: 1 / span 2; min-height: 40px; padding: 0 .8em; background: transparent; color: var(--bone-2); border: 2px solid var(--line); font: 800 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+    .req:hover, .req:focus-visible { border-color: var(--red); color: var(--bone); }
     .setlist .t { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; }
     .setlist .a { color: var(--bone-2); font-size: .95rem; }
     .setlist li[data-group="country"] .a::after { content: " / country"; color: var(--red); font-weight: 700; }
@@ -36,6 +39,7 @@
     .ask { margin-top: 3rem; border-top: 4px solid var(--red); padding-top: 1.25rem; max-width: 44em; }
     .ask h3 { font-size: 2rem; margin-bottom: .5rem; }
     .ask p { color: var(--bone-2); }
+    .ask .form { margin-top: 1.25rem; background: var(--char-2); }
   </style>
 </head>
 <body>
@@ -164,8 +168,17 @@
       <p class="none" id="none" hidden>Not on the list yet. Ask us anyway, we take requests.</p>
 
       <div class="ask">
-        <h3>Don't see your song?</h3>
-        <p>Ask anyway. We take live requests, and if we don't know it, we'll butcher it with confidence.</p>
+        <h3>Request a song</h3>
+        <p>Tap <strong>Request</strong> on any song above, or type one we don't list. Tell us which show and we'll try to work it in. If we don't know it, we'll butcher it with confidence.</p>
+        <form class="form" id="requestForm" action="https://formspree.io/f/xnpngylq" method="POST">
+          <input type="hidden" name="_subject" value="Song request from jimandrobacoustic.com">
+          <label>Song<input type="text" name="song" id="reqSong" required placeholder="Piano Man"></label>
+          <div class="row">
+            <label>Which show?<input type="text" name="show" placeholder="Dec 19, Cousins in Plain"></label>
+            <label>Your name<input type="text" name="name" autocomplete="name" placeholder="Optional"></label>
+          </div>
+          <button type="submit" class="btn btn--red">Send the request</button>
+        </form>
       </div>
     </div>
   </section>
@@ -191,7 +204,7 @@
   </div>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=3"></script>
 <script>
   const songs = [...document.querySelectorAll('#setlist li')];
   const search = document.getElementById('search'), count = document.getElementById('count'), none = document.getElementById('none');
@@ -201,13 +214,27 @@
     const q = search.value.trim().toLowerCase();
     let shown = 0;
     songs.forEach(li => {
-      const ok = (filter === 'all' || li.dataset.group === filter) && li.textContent.toLowerCase().includes(q);
+      const ok = (filter === 'all' || li.dataset.group === filter) && (li.querySelector('.t').textContent + ' ' + li.querySelector('.a').textContent).toLowerCase().includes(q);
       li.hidden = !ok; if (ok) shown++;
     });
     count.textContent = `${shown} song${shown === 1 ? '' : 's'}`;
     none.hidden = shown > 0;
   }
   search.addEventListener('input', update);
+  // Request buttons: fill the request form with the song and jump to it
+  const reqSong = document.getElementById('reqSong');
+  songs.forEach(li => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'req'; b.textContent = 'Request';
+    const title = li.querySelector('.t').textContent, artist = li.querySelector('.a').textContent;
+    b.setAttribute('aria-label', `Request ${title}`);
+    b.addEventListener('click', () => {
+      reqSong.value = `${title} (${artist})`;
+      reqSong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      reqSong.focus({ preventScroll: true });
+    });
+    li.append(b);
+  });
   buttons.forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.f;
     buttons.forEach(x => x.setAttribute('aria-pressed', x === b));

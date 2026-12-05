@@ -185,6 +185,66 @@ p { margin: 0 0 1em; }
 .faq summary:hover { color: var(--red-hot); }
 .faq details p { color: var(--bone-2); margin: 0 0 1.4rem; max-width: 44em; }
 
+/* Poster-colour bands. Redefining the tokens flips every part inside to dark ink. */
+.band--yellow, .band--blue, .band--pink {
+  --bone: #0e0d0c; --bone-2: rgba(14, 13, 12, .8); --mute: rgba(14, 13, 12, .66); --line: rgba(14, 13, 12, .28);
+  color: var(--bone);
+}
+.band--yellow { --black: #ffc21a; background: #ffc21a; }
+.band--blue   { --black: #22b8ff; background: #22b8ff; }
+.band--pink   { --black: #ff3d8b; background: #ff3d8b; }
+.band--blue h2 .red, .band--pink h2 .red { color: #ffc21a; background: #0e0d0c; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Neon headline: glows like a beer sign and flickers on once at load */
+h1 .red { text-shadow: 0 0 .06em #ff6a5f, 0 0 .35em rgba(255, 59, 47, .65), 0 0 .9em rgba(255, 59, 47, .35); }
+@media (prefers-reduced-motion: no-preference) {
+  h1 .red { animation: neon-on 1.4s steps(1, end) .3s both; }
+}
+@keyframes neon-on {
+  0% { opacity: .15; text-shadow: none; } 12% { opacity: 1; } 18% { opacity: .2; text-shadow: none; }
+  30% { opacity: 1; } 36% { opacity: .35; text-shadow: none; } 48%, 100% { opacity: 1; }
+}
+
+/* Home headline keeps buzzing like a sign on a bad transformer */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .red { animation: neon-on 1.4s steps(1, end) .3s both, neon-buzz 9s steps(1, end) 3s infinite; }
+  .stamp { animation: stamp-in .45s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
+}
+@keyframes neon-buzz {
+  0%, 88% { opacity: 1; } 89% { opacity: .25; text-shadow: none; } 90% { opacity: 1; }
+  91% { opacity: .4; text-shadow: none; } 92%, 100% { opacity: 1; }
+}
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(-14deg) scale(2.4); }
+  to { opacity: 1; transform: rotate(-3deg) scale(1); }
+}
+
+/* Sound-board level meter */
+.meter { display: inline-flex; align-items: flex-end; gap: 2px; height: .9em; margin-right: .55em; }
+.meter i { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: meter .8s ease-in-out infinite alternate; }
+.meter i:nth-child(2) { animation-duration: .55s; }
+.meter i:nth-child(3) { animation-duration: .7s; animation-delay: -.3s; }
+.meter i:nth-child(4) { animation-duration: .45s; }
+@keyframes meter { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+
+/* Photos drop in like tossed snapshots the first time they scroll into view (js/site.js adds .in) */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :is(.shots img, img.print, .hero-photo img, .duo-photo img) {
+    transition: opacity .35s, translate .7s cubic-bezier(.2, 1.5, .4, 1), rotate .7s cubic-bezier(.2, 1.5, .4, 1), transform .25s;
+  }
+  :is(.shots img, img.print, .hero-photo img, .duo-photo img):not(.in) { opacity: 0; translate: 0 70px; rotate: var(--toss, -6deg); }
+}
+
+/* The marquee's pause button stops every looping animation */
+.still .track, .still .meter i, .still .hero h1 .red { animation-play-state: paused; }
+
+/* Hover: buttons step up and press, photos zoom a touch */
+.btn { transition: background .15s, color .15s, border-color .15s, transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.shots img { transition: transform .25s; }
+.shots img:hover { transform: scale(1.03); }
+
 /* Footer */
 .site-footer { background: var(--black); border-top: 6px solid var(--red); padding: 48px 0 36px; color: var(--mute); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; align-items: end; }

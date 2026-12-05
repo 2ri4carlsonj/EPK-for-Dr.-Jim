@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tour.css">
+  <link rel="stylesheet" href="css/tour.css?v=3">
   <style>
     /* HERO */
     .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -43,16 +43,24 @@
 
     /* NEXT-UP BAR */
     .next-up { background: var(--red); color: #fff; }
-    .next-up .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
-    .next-up strong { font-family: var(--display); font-weight: 400; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .03em; line-height: 1; }
-    .next-up .tag { font: 800 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .14em; border: 2px solid #fff; padding: .45em .6em; }
-    .next-up a { margin-left: auto; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; text-decoration: none; border-bottom: 2px solid #fff; }
+    .next-up .wrap { display: flex; align-items: center; gap: .6rem 1.25rem; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
+    .next-up .tag { display: inline-flex; align-items: center; flex: none; font: 800 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .14em; border: 2px solid #fff; padding: .45em .6em; }
+    .next-up a { flex: none; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; text-decoration: none; border-bottom: 2px solid #fff; }
+    .marquee { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+    .track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+    .track > div { display: flex; }
+    .track span { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: .03em; line-height: 1.2; white-space: nowrap; }
+    .track span::after { content: "\2022"; color: #ffc21a; margin: 0 1.4rem; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .pause { flex: none; min-height: 44px; padding: 0 .9em; background: transparent; color: #fff; border: 2px solid #fff; font: 800 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .1em; cursor: pointer; }
+    .pause:hover { background: #fff; color: var(--red); }
+    @media (prefers-reduced-motion: reduce) { .pause { display: none; } .marquee { overflow-x: auto; } }
 
     /* TOUR (back of the shirt) */
     .tour { text-align: center; }
     .tour h2 { font-size: clamp(3.2rem, 10vw, 7.5rem); }
     .tour .sub {
-      font: 800 clamp(.85rem, 1.6vw, 1.05rem)/1 var(--body); color: var(--red);
+      font: 800 clamp(.85rem, 1.6vw, 1.05rem)/1 var(--body); color: var(--bone);
       text-transform: uppercase; letter-spacing: .35em; margin: 1rem 0 0;
     }
     .gigs { list-style: none; margin: clamp(36px, 5vw, 56px) auto 0; padding: 0; max-width: 900px; text-align: left; }
@@ -68,6 +76,15 @@
     .gig .hrs { font-weight: 800; color: var(--bone); white-space: nowrap; }
     .gig.is-next time { color: var(--red); }
     .gigs-empty { color: var(--mute); padding: 2rem 0; }
+    .gig-links { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: -.35rem; }
+    .gig-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .85em; border: 2px solid var(--line); color: var(--bone); font: 800 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+    .gig-links a:hover, .gig-links a:focus-visible { border-color: var(--bone); background: var(--bone); color: var(--black); }
+    .alerts { max-width: 900px; margin: 2.5rem auto 0; padding: 1.25rem; background: var(--bone); color: var(--black); display: grid; gap: .75rem; text-align: left; }
+    .alerts h3 { font-size: 1.7rem; margin: 0; color: var(--black); }
+    .alerts p { margin: 0; color: var(--black); opacity: .8; }
+    .alerts form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .alerts input[type=email] { flex: 1 1 240px; min-height: 52px; padding: 0 1em; font: 400 1.05rem/1.4 var(--body); border: 2px solid var(--black); border-radius: 0; background: #fff; color: #0e0d0c; }
+    .alerts .btn { background: var(--black); color: var(--bone); border-color: var(--black); }
     .tour-foot { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; align-items: center; color: var(--bone-2); }
     .tour-foot a:not(.btn) { color: var(--bone); font-weight: 700; }
 
@@ -116,7 +133,9 @@
       .gig .hrs { grid-column: 2; font-size: .95rem; }
       .gig time { font-size: 1.7rem; }
       .members { grid-template-columns: 1fr; }
-      .next-up a { margin-left: 0; }
+      .next-up .wrap { flex-wrap: wrap; }
+      .marquee { order: 3; flex-basis: 100%; }
+      .next-up a { margin-left: auto; }
       .hero-photo figcaption { right: 8px; }
     }
   </style>
@@ -149,7 +168,7 @@
         <div class="hero-ctas">
           <a href="#book" class="btn btn--red">Book the duo</a>
           <a href="#watch" class="btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             Watch 35 seconds
           </a>
         </div>
@@ -163,31 +182,23 @@
 
   <div class="next-up" id="nextUp" hidden>
     <div class="wrap">
-      <span class="tag">Next up</span>
-      <strong id="nextUpText"></strong>
+      <span class="tag"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Next up</span>
+      <div class="marquee"><div class="track" id="marquee"></div></div>
+      <button type="button" class="pause" id="pauseMotion" aria-pressed="false">Pause</button>
       <a href="#shows">All dates</a>
     </div>
   </div>
 
   <!-- ============ SHOWS ============
        To add a gig: copy one <li class="gig"> block and change the date and text.
-       data-date is YYYY-MM-DD. Past dates hide themselves automatically. -->
-  <section class="section tour" id="shows">
+       data-date is YYYY-MM-DD. Past dates hide themselves automatically.
+       Optional: add data-fb="https://www.facebook.com/events/..." to show a Facebook event button. -->
+  <section class="section tour band--yellow" id="shows">
     <div class="wrap">
       <h2>The Tavern Tour</h2>
       <p class="sub">Wisconsin 2026&ndash;27</p>
 
       <ol class="gigs" id="gigs">
-        <li class="gig" data-date="2026-11-28">
-          <time datetime="2026-11-28">Nov 28<small>Saturday</small></time>
-          <div class="where">Salute To Everyone<span>1107 S 10th St, Manitowoc</span></div>
-          <div class="hrs">8&ndash;11 pm</div>
-        </li>
-        <li class="gig" data-date="2026-12-04">
-          <time datetime="2026-12-04">Dec 4<small>Friday</small></time>
-          <div class="where">Reefpoint Brew House<span>Racine</span></div>
-          <div class="hrs">6:30 pm</div>
-        </li>
         <li class="gig" data-date="2026-12-06">
           <time datetime="2026-12-06">Dec 6<small>Sunday</small></time>
           <div class="where">The Castaway<span>On Phantom Lake, Mukwonago</span></div>
@@ -216,7 +227,7 @@
         <li class="gig" data-date="2027-02-12">
           <time datetime="2027-02-12">Feb 12<small>Friday</small></time>
           <div class="where">Salute To Everyone<span>1107 S 10th St, Manitowoc</span></div>
-          <div class="hrs"></div>
+          <div class="hrs">8 pm</div>
         </li>
         <li class="gig" data-date="2027-02-13">
           <time datetime="2027-02-13">Feb 13<small>Saturday</small></time>
@@ -229,6 +240,16 @@
           <div class="hrs">7&ndash;8 pm</div>
         </li>
       </ol>
+      <div class="alerts">
+        <h3>Get show alerts</h3>
+        <p>New dates in your inbox, about once a month. No spam, just where to find us.</p>
+        <form action="https://formspree.io/f/xnpngylq" method="POST">
+          <input type="hidden" name="_subject" value="Show alert signup from jimandrobacoustic.com">
+          <label class="sr-only" for="alertEmail">Email</label>
+          <input type="email" id="alertEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn">Sign me up</button>
+        </form>
+      </div>
       <p class="gigs-empty" id="gigsEmpty" hidden>New dates coming soon. Follow us on Facebook to hear first.</p>
 
       <div class="tour-foot">
@@ -239,7 +260,7 @@
     </div>
   </section>
 
-  <section class="section section--char" id="watch">
+  <section class="section band--blue" id="watch">
     <div class="wrap">
       <div class="section-head">
         <h2>Hear it <span class="red">for yourself</span></h2>
@@ -292,7 +313,7 @@
     </div>
   </section>
 
-  <section class="section section--char" id="rooms">
+  <section class="section band--pink" id="rooms">
     <div class="wrap">
       <div class="section-head">
         <h2>Pick your <span class="red">room</span></h2>
@@ -366,6 +387,6 @@
   </div>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>
