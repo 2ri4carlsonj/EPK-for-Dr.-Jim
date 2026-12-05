@@ -48,6 +48,15 @@
     .clip-box video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .clip-box .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--black); color: var(--bone); font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
     .clip-box .bar button { min-height: 40px; padding: 0 1em; background: transparent; color: var(--bone); border: 2px solid var(--bone); font: 800 .75rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+    .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; margin-bottom: clamp(32px, 5vw, 56px); padding: clamp(16px, 3vw, 28px); background: var(--char-2); border-left: 6px solid var(--red); }
+    .feature .shot { position: relative; padding: 0; border: 0; background: #000; cursor: pointer; display: block; }
+    .feature .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .feature .shot span { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 1.8rem; padding-left: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.5); transition: transform .15s; }
+    .feature .shot:hover span, .feature .shot:focus-visible span { transform: scale(1.1); }
+    .feature .kicker { font: 800 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .14em; color: var(--red); }
+    .feature h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .4rem 0 .6rem; }
+    .feature p { color: var(--bone-2); margin: 0 0 1.25rem; }
+    @media (max-width: 720px) { .feature { grid-template-columns: 1fr; } }
     .ask .form { margin-top: 1.25rem; background: var(--char-2); }
   </style>
 </head>
@@ -79,6 +88,19 @@
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
+      <div class="feature">
+        <button type="button" class="shot" data-feature="clips/folsom-prison-blues.mp4" data-title="Folsom Prison Blues" aria-label="Play Folsom Prison Blues, live">
+          <img src="clips/folsom-prison-blues.jpg" alt="Rob on upright bass and Jim at the keys, playing in a bar window">
+          <span aria-hidden="true">&#9654;</span>
+        </button>
+        <div>
+          <span class="kicker">Fan favorite</span>
+          <h2>Folsom Prison <span class="red">Blues</span></h2>
+          <p>Johnny Cash on piano and upright bass. The one that gets the whole room stomping. Hit play and see.</p>
+          <button type="button" class="btn btn--red" data-feature="clips/folsom-prison-blues.mp4" data-title="Folsom Prison Blues">&#9654; Watch it live</button>
+        </div>
+      </div>
+
       <div class="tools">
         <label class="sr-only" for="search">Search songs</label>
         <input id="search" type="search" placeholder="Search a song or artist: Cash, Joel, Sweet Caroline">
@@ -268,6 +290,7 @@
   box.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
   document.getElementById('clipClose').addEventListener('click', () => box.close());
+  document.querySelectorAll('[data-feature]').forEach(b => b.addEventListener('click', () => openClip(b.dataset.feature, b.dataset.title)));
   document.getElementById('clipNote').hidden = !songs.some(li => li.dataset.clip);
   buttons.forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.f;
