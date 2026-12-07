@@ -97,6 +97,24 @@
     .vid video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; border: 1px solid var(--line); }
     .vid h3 { margin-top: 1rem; }
     .vid p { color: var(--bone-2); margin: .4rem 0 0; }
+    .live-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-top: clamp(36px, 5vw, 64px); }
+    .live-head h3 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+    .live-head p { margin: 0; color: var(--bone-2); }
+    .live { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(12px, 2vw, 20px); }
+    .live a { display: block; text-decoration: none; color: var(--bone); }
+    .live .thumb { position: relative; display: block; border: 1px solid var(--line); }
+    .live img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .live .thumb::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; box-sizing: border-box; background: var(--red); color: #fff; font-size: 1.2rem; transition: transform .15s; }
+    .live a:hover .thumb::after, .live a:focus-visible .thumb::after { transform: translate(-50%, -50%) scale(1.15); }
+    .live .len { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; background: rgba(0,0,0,.75); color: #fff; font-size: .8rem; font-weight: 700; }
+    .live b { display: block; margin-top: .55rem; font-family: var(--display); font-size: 1.35rem; text-transform: uppercase; line-height: 1.1; }
+    .live a:not([href]) { cursor: default; opacity: .55; }
+    .live a:not([href]) .thumb::after { content: "Soon"; width: auto; height: auto; border-radius: 0; padding: 4px 10px; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .yt-box { padding: 0; border: 4px solid var(--bone); background: #000; width: min(94vw, 960px); }
+    .yt-box::backdrop { background: rgba(0,0,0,.85); }
+    .yt-box iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .yt-box .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--black); color: var(--bone); font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+    .yt-box .bar button { min-height: 40px; padding: 0 1em; background: transparent; color: var(--bone); border: 2px solid var(--bone); font: 800 .75rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
     .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.5vw, 16px); margin-top: clamp(28px, 4vw, 48px); }
     .shots img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 
@@ -128,6 +146,9 @@
       .hero-photo { max-width: 520px; }
       .vids { grid-template-columns: 1fr; }
       .shots { grid-template-columns: repeat(2, 1fr); }
+      .live { grid-template-columns: repeat(2, 1fr); }
+      .live b { font-size: 1.05rem; }
+      .live .thumb::after { width: 40px; height: 40px; font-size: .9rem; }
       .rooms a { grid-template-columns: 1fr; gap: .5rem; }
       .rooms .go { justify-self: start; margin-top: .4rem; }
     }
@@ -279,6 +300,27 @@
           <p>Classic rock meets modern country. Bars, patios, packed rooms and sing-alongs.</p>
         </div>
       </div>
+      <!-- Full songs live on YouTube. Fill in data-yt with each video's ID (the part after youtu.be/) to switch a card on. -->
+      <div class="live-head">
+        <h3>Live at The Castaway</h3>
+        <p>Ten full songs from one afternoon. Tap one and turn it up.</p>
+      </div>
+      <ul class="live" id="live">
+        <li><a data-yt="41oRSjSPDRE" data-title="Folsom Prison Blues"><span class="thumb"><img src="castaway/folsom-prison-blues.jpg" alt="" loading="lazy"><span class="len">2:47</span></span><b>Folsom Prison Blues</b></a></li>
+        <li><a data-yt="xFbUcWfOoMo" data-title="Piano Man"><span class="thumb"><img src="castaway/piano-man.jpg" alt="" loading="lazy"><span class="len">4:29</span></span><b>Piano Man</b></a></li>
+        <li><a data-yt="myT_YaapF5o" data-title="Sweet Caroline"><span class="thumb"><img src="castaway/sweet-caroline.jpg" alt="" loading="lazy"><span class="len">3:58</span></span><b>Sweet Caroline</b></a></li>
+        <li><a data-yt="RkfJ0x-DbzE" data-title="Hotel California"><span class="thumb"><img src="castaway/hotel-california.jpg" alt="" loading="lazy"><span class="len">6:40</span></span><b>Hotel California</b></a></li>
+        <li><a data-yt="8k8y1nltUTc" data-title="You May Be Right"><span class="thumb"><img src="castaway/you-may-be-right.jpg" alt="" loading="lazy"><span class="len">4:01</span></span><b>You May Be Right</b></a></li>
+        <li><a data-yt="WzlwZmqmZ5E" data-title="Save a Horse (Ride a Cowboy)"><span class="thumb"><img src="castaway/save-a-horse-ride-a-cowboy.jpg" alt="" loading="lazy"><span class="len">3:34</span></span><b>Save a Horse (Ride a Cowboy)</b></a></li>
+        <li><a data-yt="lx3kCxeUgcY" data-title="I Love This Bar"><span class="thumb"><img src="castaway/i-love-this-bar.jpg" alt="" loading="lazy"><span class="len">3:31</span></span><b>I Love This Bar</b></a></li>
+        <li><a data-yt="My6GnO9jyCA" data-title="Ramblin' Man"><span class="thumb"><img src="castaway/ramblin-man.jpg" alt="" loading="lazy"><span class="len">3:51</span></span><b>Ramblin&rsquo; Man</b></a></li>
+        <li><a data-yt="RFOrXuHBvPE" data-title="We Can Work It Out"><span class="thumb"><img src="castaway/we-can-work-it-out.jpg" alt="" loading="lazy"><span class="len">2:39</span></span><b>We Can Work It Out</b></a></li>
+        <li><a data-yt="oei-z4Dw6IY" data-title="Peanuts Theme"><span class="thumb"><img src="castaway/peanuts-theme.jpg" alt="" loading="lazy"><span class="len">1:49</span></span><b>Peanuts Theme</b></a></li>
+      </ul>
+      <dialog class="yt-box" id="ytBox" aria-labelledby="ytTitle">
+        <iframe id="ytFrame" title="Jim &amp; Rob live video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div class="bar"><span id="ytTitle"></span><button type="button" id="ytClose">Close</button></div>
+      </dialog>
       <div class="shots">
         <img src="gallery-2.jpg" alt="Rob on upright bass and Jim at the keys against a stone wall" loading="lazy">
         <img src="gallery-1.jpg" alt="Jim and Rob with the upright bass at a venue" loading="lazy">
@@ -392,5 +434,30 @@
 </footer>
 
 <script src="js/site.js?v=3"></script>
+<script>
+  // Live at The Castaway: cards with a YouTube ID link to YouTube, and open in a pop-up player when JS runs
+  (function () {
+    const box = document.getElementById('ytBox'), frame = document.getElementById('ytFrame');
+    if (!box) return;
+    document.querySelectorAll('#live a').forEach(a => {
+      const id = a.dataset.yt.trim();
+      if (!/^[\w-]{11}$/.test(id)) return; // no video yet: card stays dimmed as "Soon"
+      a.href = 'https://youtu.be/' + id;
+      a.setAttribute('aria-label', `Play ${a.dataset.title}, live at The Castaway`);
+      a.addEventListener('click', e => {
+        if (typeof box.showModal !== 'function') return; // old browser: just open YouTube
+        e.preventDefault();
+        frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        document.getElementById('ytTitle').textContent = a.dataset.title + ', live';
+        box.showModal();
+      });
+    });
+    // Removing the src stops the sound; done directly too, since not every browser fires 'close' reliably
+    const shut = () => { frame.removeAttribute('src'); if (box.open) box.close(); };
+    box.addEventListener('close', shut); // Esc key
+    box.addEventListener('click', e => { if (e.target === box) shut(); });
+    document.getElementById('ytClose').addEventListener('click', shut);
+  })();
+</script>
 </body>
 </html>

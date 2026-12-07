@@ -307,9 +307,11 @@
     document.getElementById('clipTitle').textContent = title + ', live';
     box.showModal(); vid.play().catch(() => {});
   }
-  box.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
-  box.addEventListener('click', e => { if (e.target === box) box.close(); });
-  document.getElementById('clipClose').addEventListener('click', () => box.close());
+  // Stop the clip directly too, since not every browser fires 'close' reliably
+  const shut = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (box.open) box.close(); };
+  box.addEventListener('close', shut); // Esc key
+  box.addEventListener('click', e => { if (e.target === box) shut(); });
+  document.getElementById('clipClose').addEventListener('click', shut);
   document.querySelectorAll('[data-feature]').forEach(b => b.addEventListener('click', () => openClip(b.dataset.feature, b.dataset.title)));
   document.getElementById('clipNote').hidden = !songs.some(li => li.dataset.clip);
   buttons.forEach(b => b.addEventListener('click', () => {
