@@ -280,6 +280,11 @@
     li.append(b);
   });
 
+  // Also drop each request into the songs app's live queue. Fire-and-forget: Formspree (email) still gets the form either way.
+  document.getElementById('requestForm').addEventListener('submit', e => {
+    try { navigator.sendBeacon('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', new FormData(e.target)); } catch (err) {}
+  });
+
   // Show picker: fill from the gig list on the home page. Value starts with YYYY-MM-DD so the gig-day request sheet can sort by show.
   fetch('index.html').then(r => r.text()).then(html => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
