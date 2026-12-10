@@ -142,16 +142,6 @@ p { margin: 0 0 1em; }
   --tilt: -3deg;
 }
 
-/* Photos: printed in ink on the paper, with a dot screen. Full colour comes back on hover. */
-:is(.shots, .hero-photo, .duo-photo, .side, .v-hero) img, img.print {
-  filter: grayscale(1) contrast(1.25) brightness(1.04) sepia(.25);
-  -webkit-mask: radial-gradient(circle, #000 1.2px, rgba(0, 0, 0, .86) 1.7px) 0 0 / 4px 4px;
-  mask: radial-gradient(circle, #000 1.2px, rgba(0, 0, 0, .86) 1.7px) 0 0 / 4px 4px;
-  transition: filter .35s;
-}
-@media (hover: hover) {
-  :is(.shots, .hero-photo, .duo-photo, .side, .v-hero) img:hover, img.print:hover { filter: none; }
-}
 .print { border: 0; }
 .tilt-l { transform: rotate(-1.5deg); }
 .tilt-r { transform: rotate(1.5deg); }
