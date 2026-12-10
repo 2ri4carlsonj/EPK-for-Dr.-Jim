@@ -27,6 +27,16 @@ function gigTimes(text) {
   return { start, end };
 }
 
+// "Tonight", "Tomorrow", "This Saturday", "In 9 days" for a show that is `days` away and starts at `hour`
+function countdown(days, weekday, hour) {
+  if (days === 0) return hour >= 17 ? 'Tonight' : 'Today';
+  if (days === 1) return 'Tomorrow';
+  if (days < 7) return 'This ' + weekday;
+  return `In ${days} days`;
+}
+
+let nextGig = null; // { day: 'Fri', date: 'Dec 11', venue, town, hrs, when } once the shows list has been read
+
 // Shows list (home page): hide past dates, mark the next one, fill the "Next up" bar
 (function () {
   const gigs = [...document.querySelectorAll('.gig')];
@@ -73,6 +83,27 @@ function gigTimes(text) {
   const bar = document.getElementById('nextUp');
   if (upcoming.length) {
     upcoming[0].classList.add('is-next');
+    const g = upcoming[0], [y, m, d] = g.dataset.date.split('-').map(Number);
+    const weekday = g.querySelector('time small').textContent.trim();
+    nextGig = {
+      day: weekday.slice(0, 3), date: g.querySelector('time').firstChild.textContent.trim(),
+      venue: g.querySelector('.where').firstChild.textContent.trim(),
+      town: g.querySelector('.where span').textContent.split(',').pop().trim(),
+      hrs: g.querySelector('.hrs').textContent.trim(),
+      when: countdown(Math.round((new Date(y, m - 1, d) - today) / 864e5), weekday, gigTimes(g.querySelector('.hrs').textContent).start[0])
+    };
+    // Ticket in the home page hero
+    const ticket = document.getElementById('nextShow');
+    if (ticket) {
+      const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+      const stub = el('span', 'stub', nextGig.day), num = el('b', '', nextGig.date.split(' ')[1]);
+      stub.append(num, nextGig.date.split(' ')[0]); // FRI / 11 / DEC
+      const info = el('span', 'info', '');
+      info.append(el('span', 'when', `Next show · ${nextGig.when}`), el('span', 'venue', nextGig.venue), el('span', 'town', `${nextGig.town} · ${nextGig.hrs}`));
+      ticket.append(stub, info);
+      ticket.setAttribute('aria-label', `Next show ${nextGig.when.toLowerCase()}: ${nextGig.venue}, ${nextGig.town}, ${nextGig.day} ${nextGig.date}, ${nextGig.hrs}. See all dates.`);
+      ticket.hidden = false;
+    }
     if (bar) {
       // Marquee: every upcoming show, written twice so the scroll loops without a gap
       const line = g => {
@@ -119,4 +150,28 @@ function gigTimes(text) {
     img.style.setProperty('--toss', (i % 2 ? 7 : -6) + 'deg');
     io.observe(img);
   });
+})();
+
+// Phones: bottom bar with the next show and "Book us" on every page (css/tour.css shows it under 880px)
+(function () {
+  const dock = document.createElement('nav');
+  dock.className = 'dock'; dock.setAttribute('aria-label', 'Quick links');
+  const onHome = !!document.getElementById('shows');
+  const next = document.createElement('a');
+  next.className = 'next'; next.href = onHome ? '#shows' : 'index.html#shows';
+  const small = document.createElement('small'), span = document.createElement('span');
+  small.textContent = nextGig ? nextGig.when : 'Shows';
+  span.textContent = nextGig ? `${nextGig.venue} · ${nextGig.town}` : 'Where to catch us';
+  next.append(small, span);
+  const book = document.createElement('a');
+  book.className = 'book-us'; book.textContent = 'Book us';
+  book.href = document.getElementById('book') ? '#book' : 'index.html#book';
+  dock.append(next, book);
+  document.body.append(dock); document.body.classList.add('has-dock');
+})();
+
+// The silent hero loop stays still for people who turn motion off
+(function () {
+  const v = document.getElementById('heroLoop');
+  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 })();
