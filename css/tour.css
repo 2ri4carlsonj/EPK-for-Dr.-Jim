@@ -185,6 +185,13 @@ p { margin: 0 0 1em; }
   background: var(--fire); padding: .3em .4em; box-shadow: 5px 5px 0 var(--ink);
 }
 .phone:hover { background: var(--ink); color: #fff; }
+.email {
+  display: block; width: fit-content; max-width: 100%; margin-top: 1rem;
+  font: 700 clamp(.85rem, 3.8vw, 1.45rem)/1.2 var(--mono);
+  color: #fff; background: var(--ink); text-decoration: none;
+  padding: .55em .7em; box-shadow: 5px 5px 0 var(--fire);
+}
+.email:hover { background: var(--fire); box-shadow: 5px 5px 0 var(--ink); }
 .book .small { font-weight: 700; margin-top: 1.25rem; }
 .book .small a { color: var(--ink); }
 @media (max-width: 880px) { .book .wrap { grid-template-columns: 1fr; } }
