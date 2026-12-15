@@ -279,6 +279,14 @@
   // Also drop each request into the songs app's live queue. Fire-and-forget: Formspree (email) still gets the form either way.
   document.getElementById('requestForm').addEventListener('submit', e => {
     try { navigator.sendBeacon('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', new FormData(e.target)); } catch (err) {}
+    // And into Setlight's request list (the room id is the part after /r# in Setlight's request link)
+    const SETLIGHT_ROOM = '5seeb4hc';
+    if (SETLIGHT_ROOM) try {
+      const f = new FormData(e.target), fd = new FormData();
+      fd.append('song', f.get('song')); fd.append('name', f.get('name'));
+      fd.append('note', 'For ' + document.getElementById('reqShow').selectedOptions[0].textContent);
+      navigator.sendBeacon(`https://setlight.2ri4carlsonj.workers.dev/api/rooms/${SETLIGHT_ROOM}/requests`, fd);
+    } catch (err) {}
   });
 
   // Show picker: fill from the gig list on the home page. Value starts with YYYY-MM-DD so the gig-day request sheet can sort by show.
