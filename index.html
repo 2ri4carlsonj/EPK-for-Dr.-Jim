@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jim &amp; Rob Acoustic Duo | Live &amp; Raw in Wisconsin</title>
+  <title>Jim &amp; Rob Acoustic Duo | Piano &amp; Upright Bass Duo, Wisconsin</title>
   <meta name="description" content="Jim &amp; Rob Acoustic Duo: piano, upright bass and two voices. Classic rock to modern country in bars, brew houses and taverns across Wisconsin. 2027 WAMI Award nominees, Best Cover Band.">
   <meta property="og:title" content="Jim &amp; Rob Acoustic Duo">
   <meta property="og:description" content="Piano, upright bass, two voices. No backing tracks. Book us for your bar.">
@@ -30,8 +30,15 @@
     }
     .hero .stamp b { display: block; font: 900 2rem/1 var(--display); }
     .kicker { font: 700 .8rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; color: var(--teal); margin: 0 0 1rem; }
-    .hero h1 { font-size: clamp(4.6rem, 10.5vw, 9.5rem); line-height: .8; padding-right: 8.5rem; }
+    .hero h1 { font-size: clamp(3.4rem, 5.2vw, 5rem); line-height: .86; padding-right: 8.5rem; }
+    .hero h1 .h1-top { display: block; }
     .hero h1 .red { display: block; }
+    .proof { margin: 0 0 1.8rem; display: grid; gap: .7rem; }
+    .proof div { display: grid; grid-template-columns: 8.2rem 1fr; gap: 1rem; align-items: baseline; }
+    .proof dt { font: 700 .72rem/1.3 var(--mono); text-transform: uppercase; color: var(--teal); }
+    .proof dd { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--bone-2); }
+    .callline { margin: 1.2rem 0 0; font-size: .95rem; color: var(--bone-2); }
+    .callline a { color: var(--bone); font-weight: 700; white-space: nowrap; }
     .hero .lead { margin: 1.5rem 0 2rem; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn--req { flex-basis: 100%; justify-content: space-between; background: var(--teal); border-color: var(--teal); color: var(--ink); }
@@ -183,14 +190,16 @@
       .hero .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: relative; }
       .hero-copy, .hero-side { display: contents; }
       .kicker { order: 1; } .hero h1 { order: 2; } .ticket { order: 3; margin-top: 1.6rem; }
-      .hero .lead { order: 4; } .hero-ctas { order: 5; } .hero-photo { order: 6; margin-top: 2.2rem; }
+      .hero .lead { order: 4; } .proof { order: 5; } .hero-ctas { order: 6; } .callline { order: 7; } .hero-photo { order: 8; margin-top: 2.2rem; }
       .hero .stamp { top: clamp(20px, 4vw, 40px); right: var(--gutter); }
     }
     @media (max-width: 560px) {
       .gig .hrs { margin-top: .35rem; }
       .hero .stamp { width: 6.4rem; height: 6.4rem; font-size: .56rem; padding: .7rem; top: 18px; right: 10px; }
       .hero .stamp b { font-size: 1.5rem; }
-      .hero h1 { padding-right: 0; font-size: clamp(4.4rem, 26vw, 7rem); }
+      .hero h1 { font-size: clamp(2.8rem, 12.5vw, 4.2rem); padding-right: 0; }
+      .hero h1 .h1-top { padding-right: 6.8rem; }
+      .proof div { grid-template-columns: 1fr; gap: .2rem; }
       .kicker { padding-right: 6.6rem; }
       .gig { grid-template-columns: 6.2rem 1fr; gap: .25rem 1rem; }
       .gig .hrs { grid-column: 2; font-size: .78rem; }
@@ -224,18 +233,23 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="stamp">2027 WAMI nominees<b>Best Cover Band</b></span>
-        <p class="kicker">Jim &amp; Rob Acoustic Duo<br>Piano &middot; Upright bass &middot; Two voices</p>
-        <h1>Live <span class="red">&amp; Raw</span></h1>
-        <p class="lead">Classic rock to modern country, no backing tracks, in bars and brew houses all over Wisconsin.</p>
+        <span class="stamp">2&times; WAMI nominees<b>Best Cover Band</b></span>
+        <p class="kicker">Piano &middot; Upright bass &middot; Two voices</p>
+        <h1><span class="h1-top">Jim &amp; Rob</span> <span class="red">Acoustic Duo</span></h1>
+        <p class="lead">Classic rock and country sing-alongs for Wisconsin bars, brewhouses, dinner clubs and senior living. Live, with no backing tracks.</p>
+        <dl class="proof">
+          <div><dt>Played</dt><dd>The Castaway &middot; Timber Club &middot; Reefpoint Brew House &middot; The Dam Tavern &middot; Salute To Everyone</dd></div>
+          <div><dt>Easy to book</dt><dd>From $300 for a 3-hour show &middot; Totally self-contained: we just need a 12&times;12&nbsp;ft space and one outlet &middot; Set up in one hour &middot; Volume set to your room</dd></div>
+        </dl>
         <div class="hero-ctas">
-          <a href="#book" class="btn btn--red">Book the duo</a>
+          <a href="#book" class="btn btn--red">Check a date</a>
           <a href="#watch" class="btn">
             <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             Watch us play
           </a>
           <a href="songs.html#songs" class="btn btn--req">&#9835; Request a song for our next show <small>Pick from 80+ &rarr;</small></a>
         </div>
+        <p class="callline">Call or text <a href="tel:+13099228098">309-922-8098</a>. A real human answers, usually Jim.</p>
       </div>
       <div class="hero-side">
         <figure class="hero-photo">
