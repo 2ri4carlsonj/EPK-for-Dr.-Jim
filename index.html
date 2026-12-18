@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jim &amp; Rob Acoustic Duo | Piano &amp; Upright Bass Duo, Wisconsin</title>
+  <link rel="canonical" href="https://www.jimandrobacoustic.com/">
   <meta name="description" content="Jim &amp; Rob Acoustic Duo: piano, upright bass and two voices. Classic rock to modern country in bars, brew houses and taverns across Wisconsin. 2027 WAMI Award nominees, Best Cover Band.">
   <meta property="og:title" content="Jim &amp; Rob Acoustic Duo">
   <meta property="og:description" content="Piano, upright bass, two voices. No backing tracks. Book us for your bar.">
@@ -500,6 +501,39 @@
 </footer>
 
 <script src="js/site.js?v=4"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","@id":"https://www.jimandrobacoustic.com/#duo",
+ "name":"Jim & Rob Acoustic Duo","url":"https://www.jimandrobacoustic.com/",
+ "image":"https://www.jimandrobacoustic.com/photo-bar.jpg",
+ "description":"Piano and upright bass duo playing live classic rock, country and sing-along favorites for bars, brewhouses, dinner clubs and senior living across Wisconsin.",
+ "genre":["Classic rock","Country","Oldies"],"foundingLocation":{"@type":"Place","name":"Milwaukee, Wisconsin"},
+ "telephone":"+1-309-922-8098","email":"booking@jimandrobacoustic.com",
+ "award":["WAMI Best Cover Band nominee, 2026","WAMI Best Cover Band nominee, 2027"],
+ "sameAs":["https://www.facebook.com/jimandrobacoustic"]}
+</script>
+<script>
+/* Builds schema.org Event data for Google from the upcoming shows in the list below */
+document.addEventListener('DOMContentLoaded',function(){
+  var today=new Date().toISOString().slice(0,10), ev=[];
+  document.querySelectorAll('#gigs .gig').forEach(function(g){
+    var d=g.getAttribute('data-date'); if(!d||d<today) return;
+    var w=g.querySelector('.where'), sp=w&&w.querySelector('span'); if(!w) return;
+    var venue=w.firstChild.textContent.trim(), addr=sp?sp.textContent.trim():'';
+    var hrs=(g.querySelector('.hrs')||{}).textContent||'', start=d;
+    var m=hrs.match(/(\d{1,2})(?::(\d{2}))?/), pm=/pm/i.test(hrs);
+    if(m){var h=+m[1]; if(pm&&h<12&&!(/am/i.test(hrs.split(/[\u2013-]/)[0])))h+=12; start=d+'T'+('0'+h).slice(-2)+':'+(m[2]||'00')+':00-06:00';}
+    var parts=addr.split(','), street=parts.slice(0,-1).join(',').trim(), city=(parts.length>1?parts[parts.length-1]:addr).trim();
+    ev.push({"@context":"https://schema.org","@type":"MusicEvent","name":"Jim & Rob Acoustic Duo at "+venue,"startDate":start,
+      "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+      "location":{"@type":"Place","name":venue,"address":{"@type":"PostalAddress","streetAddress":street,"addressLocality":city,"addressRegion":"WI","addressCountry":"US"}},
+      "performer":{"@id":"https://www.jimandrobacoustic.com/#duo","@type":"MusicGroup","name":"Jim & Rob Acoustic Duo"},
+      "organizer":{"@type":"Organization","name":venue},"image":"https://www.jimandrobacoustic.com/photo-bar.jpg",
+      "url":"https://www.jimandrobacoustic.com/#shows"});
+  });
+  if(ev.length){var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ev);document.head.appendChild(s);}
+});
+</script>
+
 <script>
   // Live at The Castaway: cards with a YouTube ID link to YouTube, and open in a pop-up player when JS runs
   (function () {
