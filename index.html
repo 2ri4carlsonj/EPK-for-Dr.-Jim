@@ -521,7 +521,8 @@ document.addEventListener('DOMContentLoaded',function(){
     var venue=w.firstChild.textContent.trim(), addr=sp?sp.textContent.trim():'';
     var hrs=(g.querySelector('.hrs')||{}).textContent||'', start=d;
     var m=hrs.match(/(\d{1,2})(?::(\d{2}))?/), pm=/pm/i.test(hrs);
-    if(m){var h=+m[1]; if(pm&&h<12&&!(/am/i.test(hrs.split(/[\u2013-]/)[0])))h+=12; start=d+'T'+('0'+h).slice(-2)+':'+(m[2]||'00')+':00-06:00';}
+    if(m){var h=+m[1]; if(pm&&h<12&&!(/am/i.test(hrs.split(/[\u2013-]/)[0])))h+=12; var off='-06:00';try{var z=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',timeZoneName:'shortOffset'}).formatToParts(new Date(d+'T18:00:00Z')).find(function(p){return p.type==='timeZoneName'}).value.match(/-(\d+)/);if(z)off='-'+('0'+z[1]).slice(-2)+':00';}catch(e){}
+    start=d+'T'+('0'+h).slice(-2)+':'+(m[2]||'00')+':00'+off;}
     var parts=addr.split(','), street=parts.slice(0,-1).join(',').trim(), city=(parts.length>1?parts[parts.length-1]:addr).trim();
     ev.push({"@context":"https://schema.org","@type":"MusicEvent","name":"Jim & Rob Acoustic Duo at "+venue,"startDate":start,
       "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
