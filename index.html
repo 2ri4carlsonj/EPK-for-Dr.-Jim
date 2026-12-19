@@ -61,6 +61,12 @@
       background: var(--fire); color: #fff; font: 700 .68rem/1 var(--mono);
       text-transform: uppercase; padding: .6em .7em;
     }
+    .quotes { margin-top: 1.8rem; display: grid; gap: 1rem; max-width: 30rem; }
+    .quotes blockquote { margin: 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--fire); }
+    .quotes p { margin: 0; font-size: 1.05rem; }
+    .quotes cite { display: block; margin-top: .3rem; font: 700 .7rem/1.3 var(--mono); text-transform: uppercase; color: var(--fire); font-style: normal; }
+    .quotes cite span { text-transform: none; font: 400 .8rem/1.3 var(--body); color: inherit; opacity: .75; }
+    .quotes > a { font-weight: 700; color: inherit; }
     /* Next-show ticket: torn stub with a perforated edge */
     .ticket {
       display: grid; grid-template-columns: auto 1fr; gap: 0; text-decoration: none; color: var(--paper);
@@ -445,6 +451,11 @@
         <a class="phone" href="tel:+13099228098">309-922-8098</a>
         <a class="email" href="mailto:booking@jimandrobacoustic.com">booking@<wbr>jimandrobacoustic.com</a>
         <p class="small">Or message us on <a href="https://www.facebook.com/jimandrobacoustic" target="_blank" rel="noopener">Facebook</a>.</p>
+        <div class="quotes">
+          <blockquote><p>&ldquo;That was great Jim and Rob! Thank you very much!&rdquo;</p><cite>D.A., online review</cite></blockquote>
+          <blockquote><p lang="es">&ldquo;Mi favorita los amo.&rdquo;</p><cite>K.S., online review <span>(&ldquo;My favorite, love you guys&rdquo;)</span></cite></blockquote>
+          <a href="https://share.google/kUyvJl4ItI7OSsEgC" target="_blank" rel="noopener">Read our reviews on Google &rarr;</a>
+        </div>
       </div>
       <form class="form" action="https://formspree.io/f/xnpngylq" method="POST">
         <input type="hidden" name="_subject" value="New booking request from jimandrobacoustic.com">
