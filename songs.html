@@ -276,17 +276,33 @@
     li.append(b);
   });
 
-  // Also drop each request into the songs app's live queue. Fire-and-forget: Formspree (email) still gets the form either way.
-  document.getElementById('requestForm').addEventListener('submit', e => {
-    try { navigator.sendBeacon('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', new FormData(e.target)); } catch (err) {}
-    // And into Setlight's request list (the room id is the part after /r# in Setlight's request link)
-    const SETLIGHT_ROOM = '5seeb4hc';
-    if (SETLIGHT_ROOM) try {
-      const f = new FormData(e.target), fd = new FormData();
-      fd.append('song', f.get('song')); fd.append('name', f.get('name'));
-      fd.append('note', 'For ' + document.getElementById('reqShow').selectedOptions[0].textContent);
-      navigator.sendBeacon(`https://setlight.2ri4carlsonj.workers.dev/api/rooms/${SETLIGHT_ROOM}/requests`, fd);
-    } catch (err) {}
+  // Song requests go straight to the songs app and Setlight. Formspree is only a backup
+  // if neither can be reached, so gig nights don't use up the booking form's Formspree credits.
+  const reqForm = document.getElementById('requestForm');
+  const SETLIGHT_ROOM = '5seeb4hc'; // the part after /r# in Setlight's request link
+  reqForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = reqForm.querySelector('button[type=submit]');
+    const f = new FormData(reqForm);
+    const show = document.getElementById('reqShow').selectedOptions[0].textContent;
+    const sl = new FormData();
+    sl.append('song', f.get('song')); sl.append('name', f.get('name') || ''); sl.append('note', 'For ' + show);
+    btn.disabled = true; btn.textContent = 'Sending...';
+    // no-cors: the request is delivered, the reply can't be read; a network failure still rejects
+    const send = (url, body) => fetch(url, { method: 'POST', body, mode: 'no-cors', keepalive: true });
+    const results = await Promise.allSettled([
+      send('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', f),
+      SETLIGHT_ROOM ? send(`https://setlight.2ri4carlsonj.workers.dev/api/rooms/${SETLIGHT_ROOM}/requests`, sl) : Promise.reject()
+    ]);
+    if (results.some(r => r.status === 'fulfilled')) {
+      let msg = document.getElementById('reqThanks');
+      if (!msg) { msg = document.createElement('p'); msg.id = 'reqThanks'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:1rem 0 0;font-weight:700'; reqForm.after(msg); }
+      msg.textContent = 'Got it! \u201c' + f.get('song') + '\u201d is on our list for ' + show + '. We\u2019ll play it if we can.';
+      reqForm.querySelector('#reqSong').value = '';
+      btn.disabled = false; btn.textContent = 'Send another request';
+    } else {
+      reqForm.submit(); // backup: Formspree emails it (skips this listener)
+    }
   });
 
   // Show picker: fill from the gig list on the home page. Value starts with YYYY-MM-DD so the gig-day request sheet can sort by show.
