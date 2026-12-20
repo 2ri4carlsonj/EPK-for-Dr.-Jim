@@ -135,6 +135,7 @@
     .vid video { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); display: block; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--paper); }
     .vid h3 { margin-top: 1rem; font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
     .vid p { color: var(--bone-2); margin: .4rem 0 0; }
+    .vid .btn { display: inline-flex; }
     .live-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-top: clamp(40px, 6vw, 72px); }
     .live-head h3 { font-size: clamp(2rem, 3.6vw, 3rem); }
     .live-head p { margin: 0; color: var(--bone-2); }
@@ -345,9 +346,19 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Hear it <span class="red">for yourself</span></h2>
-        <p class="lead">Thirty-five seconds is all it takes. Then picture this in your room on a Friday night.</p>
+        <p class="lead">This was last Saturday. Picture it in your room on a Friday night.</p>
       </div>
       <div class="vids vid">
+        <video controls playsinline preload="metadata" poster="clips/cousins-live.jpg">
+          <source src="clips/cousins-live.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h3>Saturday night at Cousins</h3>
+          <p>Cousins Bar and Grill, Plain, WI &middot; Dec 19, 2026. One song, one take, and the whole bar singing along. Thanks for having us, Cousins.</p>
+          <a href="#book" class="btn btn--red" style="margin-top:1.2rem">Book a night like this</a>
+        </div>
+      </div>
+      <div class="vids vid" style="margin-top:clamp(28px,4vw,48px)">
         <video controls playsinline preload="metadata" poster="promo-poster.jpg">
           <source src="promo.mp4" type="video/mp4">
         </video>
@@ -505,6 +516,10 @@
  "telephone":"+1-309-922-8098","email":"booking@jimandrobacoustic.com",
  "member":[{"@type":"Person","name":"Jim Carlson"},{"@type":"Person","name":"Rob Junceau"}],
  "alternateName":"Dr. Jim and the Junkyard Dawg",
+ "subjectOf":{"@type":"VideoObject","name":"Jim & Rob Acoustic Duo live at Cousins Bar and Grill, Plain, WI",
+   "description":"Piano and upright bass duo Jim & Rob playing to a sing-along crowd at Cousins Bar and Grill in Plain, Wisconsin, December 19, 2026.",
+   "thumbnailUrl":"https://www.jimandrobacoustic.com/clips/cousins-live.jpg","contentUrl":"https://www.jimandrobacoustic.com/clips/cousins-live.mp4",
+   "uploadDate":"2026-12-20","duration":"PT45S"},
  "award":["WAMI Award nominee, Cover Band/Act, 2026","WAMI Award nominee, Cover Band/Act, 2027"],
  "sameAs":["https://www.facebook.com/jimandrobacoustic"]}
 </script>
