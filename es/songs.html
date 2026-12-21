@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Canciones | Jim &amp; Rob Acoustic Duo</title>
+<link href="https://www.jimandrobacoustic.com/es/songs.html" rel="canonical"/>
+<meta content="Lo que tocan Jim &amp; Rob: rock clásico, country moderno, oldies y canciones para cantar. Más de 80 canciones, cero pistas grabadas." name="description"/>
+<link href="../favicon.ico" rel="icon" sizes="16x16 32x32 48x48"/>
+<link href="../favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Instrument+Sans:wght@400;600;700&amp;family=Martian+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/tour.css?v=7" rel="stylesheet"/>
+<style>
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 2rem; position: sticky; top: 68px; z-index: 5; background: var(--black); padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .tools input {
+      flex: 1 1 260px; min-height: 52px; font: 400 1.05rem/1.4 var(--body); color: var(--bone);
+      background: var(--char-2); border: 2px solid var(--line); border-radius: 0; padding: 0 1em;
+    }
+    .tools input:focus { border-color: var(--red); outline: none; }
+    .tools input::placeholder { color: var(--mute); }
+    .filters { display: flex; gap: 8px; }
+    .filters button {
+      min-height: 52px; padding: 0 1.1em; background: transparent; color: var(--bone-2);
+      border: 2px solid var(--line); font: 800 .85rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer;
+    }
+    .filters button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+    .count { color: var(--mute); font-weight: 700; font-size: .9rem; margin: 0 0 1rem; }
+    .setlist { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: clamp(24px, 4vw, 56px); }
+    .setlist li { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: .7rem 0; border-top: 1px solid var(--line); }
+    .setlist .t, .setlist .a { grid-column: 1; }
+    .req { grid-column: 2; grid-row: 1 / span 2; min-height: 40px; padding: 0 .8em; background: transparent; color: var(--bone-2); border: 2px solid var(--line); font: 800 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+    .req:hover, .req:focus-visible { border-color: var(--red); color: var(--bone); }
+    .setlist .t { font-family: var(--display); font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; }
+    .setlist .a { color: var(--bone-2); font-size: .95rem; }
+    .setlist li[data-group="country"] .a::after { content: " / country"; color: var(--red); font-weight: 700; }
+    .none { color: var(--mute); padding: 1rem 0; }
+    .ask { margin-top: 3rem; border-top: 4px solid var(--red); padding-top: 1.25rem; max-width: 44em; }
+    .ask h3 { font-size: 2rem; margin-bottom: .5rem; }
+    .ask p { color: var(--bone-2); }
+    .setlist li[data-clip] { grid-template-columns: 1fr auto auto; }
+    .setlist li[data-clip] .req { grid-column: 3; }
+    .play { grid-column: 2; grid-row: 1 / span 2; min-height: 40px; padding: 0 .8em; background: var(--red); color: #fff; border: 2px solid var(--red); font: 800 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+    .play:hover, .play:focus-visible { background: #fff; color: var(--red); }
+    .clip-box { padding: 0; border: 4px solid var(--bone); background: #000; width: min(92vw, 720px); }
+    .clip-box::backdrop { background: rgba(0,0,0,.8); }
+    .clip-box video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .clip-box .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--black); color: var(--bone); font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+    .clip-box .bar button { min-height: 40px; padding: 0 1em; background: transparent; color: var(--bone); border: 2px solid var(--bone); font: 800 .75rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+    .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; margin-bottom: clamp(32px, 5vw, 56px); padding: clamp(16px, 3vw, 28px); background: var(--char-2); border-left: 6px solid var(--red); }
+    .feature .shot { position: relative; padding: 0; border: 0; background: #000; cursor: pointer; display: block; }
+    .feature .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .feature .shot span { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 1.8rem; padding-left: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.5); transition: transform .15s; }
+    .feature .shot:hover span, .feature .shot:focus-visible span { transform: scale(1.1); }
+    .feature .kicker { font: 800 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .14em; color: var(--red); }
+    .feature h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .4rem 0 .6rem; }
+    .feature p { color: var(--bone-2); margin: 0 0 1.25rem; }
+    @media (max-width: 720px) { .feature { grid-template-columns: 1fr; } }
+    .ask .form { margin-top: 1.25rem; background: var(--char-2); }
+  </style>
+
+
+
+
+<link href="https://www.jimandrobacoustic.com/songs.html" hreflang="en" rel="alternate"/><link href="https://www.jimandrobacoustic.com/es/songs.html" hreflang="es" rel="alternate"/><link href="https://www.jimandrobacoustic.com/songs.html" hreflang="x-default" rel="alternate"/><style>.lang-switch{margin-left:12px;font-size:.85em;opacity:.85;white-space:nowrap}</style></head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a aria-label="Jim y Rob, inicio" class="wordmark" href="index.html">Jim <span>&amp;</span> Rob</a>
+<button aria-controls="nav" aria-expanded="false" class="menu-btn" id="menuBtn">Menú</button>
+<ul class="nav" id="nav">
+<li><a href="index.html#shows">Fechas</a></li>
+<li><a href="index.html#watch">Videos</a></li>
+<li><a href="index.html#duo">El dúo</a></li>
+<li><a aria-current="page" href="songs.html">Canciones</a></li>
+<li><a href="bio.html">Bio</a></li>
+<li><a class="btn btn--red" href="index.html#book">Contrátanos</a></li>
+<li></li><li><a class="lang-switch" href="https://www.jimandrobacoustic.com/songs.html" hreflang="en" lang="en">English</a></li></ul>
+</div>
+</header>
+<main>
+<section class="page-hero">
+<div class="wrap">
+<span class="stamp">Sin pistas grabadas. Nunca.</span>
+<h1>Lo que <span class="red">tocamos</span></h1>
+<p class="lead">Más de 80 canciones: rock clásico, country moderno, oldies y los temas que todos cantan a gritos. ¿No la ves? Pregunta. Seguramente la sabemos.</p>
+</div>
+</section>
+<section class="section" id="songs" style="padding-top:0; scroll-margin-top: 60px">
+<div class="wrap">
+<div class="feature">
+<button aria-label="Reproducir Folsom Prison Blues, en vivo" class="shot" data-feature="clips/folsom-prison-blues.mp4" data-title="Folsom Prison Blues" type="button">
+<img alt="Rob en el contrabajo y Jim en el teclado, tocando junto a la ventana de un bar" src="../clips/folsom-prison-blues.jpg"/>
+<span aria-hidden="true">▶</span>
+</button>
+<div>
+<span class="kicker">Favorita del público</span>
+<h2>Folsom Prison <span class="red">Blues</span></h2>
+<p>Johnny Cash en piano y contrabajo. La que pone a toda la sala a zapatear. Dale play y compruébalo.</p>
+<button class="btn btn--red" data-feature="clips/folsom-prison-blues.mp4" data-title="Folsom Prison Blues" type="button">▶ Mírala en vivo</button>
+</div>
+</div>
+<div class="tools">
+<label class="sr-only" for="search">Buscar canciones</label>
+<input id="search" placeholder="Busca una canción o artista: Cash, Joel, Sweet Caroline" type="search"/>
+<div aria-label="Filtrar por estilo" class="filters" role="group">
+<button aria-pressed="true" data-f="all" type="button">Todas</button>
+<button aria-pressed="false" data-f="rock" type="button">Rock y pop</button>
+<button aria-pressed="false" data-f="country" type="button">Country</button>
+</div>
+</div>
+<p class="count"><span aria-live="polite" id="count"></span><span hidden="" id="clipNote">  / Toca <strong>Play</strong> para escucharnos en vivo</span></p>
+<ul class="setlist" id="setlist">
+<li data-group="rock"><span class="t">Ramblin' Man</span><span class="a">Allman Brothers</span></li>
+<li data-group="rock"><span class="t">Lovin', Touchin', Squeezin'</span><span class="a">Journey</span></li>
+<li data-group="rock"><span class="t">Turn the Page</span><span class="a">Bob Seger</span></li>
+<li data-group="rock"><span class="t">Praise You</span><span class="a">Fatboy Slim</span></li>
+<li data-group="rock"><span class="t">Who'll Stop the Rain</span><span class="a">CCR</span></li>
+<li data-group="rock"><span class="t">Oye Como Va</span><span class="a">Santana</span></li>
+<li data-group="rock"><span class="t">Have You Ever Seen the Rain</span><span class="a">CCR</span></li>
+<li data-group="rock"><span class="t">Jenny 867-5309</span><span class="a">Tommy Tutone</span></li>
+<li data-group="rock"><span class="t">Gimme Three Steps</span><span class="a">Lynyrd Skynyrd</span></li>
+<li data-group="rock"><span class="t">Blister in the Sun</span><span class="a">Violent Femmes</span></li>
+<li data-group="rock"><span class="t">Piano Man</span><span class="a">Billy Joel</span></li>
+<li data-group="rock"><span class="t">Run Around</span><span class="a">Blues Traveler</span></li>
+<li data-clip="clips/already-gone.mp4" data-group="rock"><span class="t">Already Gone</span><span class="a">Eagles</span></li>
+<li data-group="rock"><span class="t">Jessie's Girl</span><span class="a">Rick Springfield</span></li>
+<li data-group="rock"><span class="t">The Breeze</span><span class="a">JJ Cale</span></li>
+<li data-clip="clips/la-bamba.mp4" data-group="rock"><span class="t">La Bamba</span><span class="a">Ritchie Valens</span></li>
+<li data-group="rock"><span class="t">All Star</span><span class="a">Smash Mouth</span></li>
+<li data-group="rock"><span class="t">Hands to Yourself</span><span class="a">Georgia Satellites</span></li>
+<li data-group="rock"><span class="t">You May Be Right</span><span class="a">Billy Joel</span></li>
+<li data-group="rock"><span class="t">Take It Easy</span><span class="a">Eagles</span></li>
+<li data-group="rock"><span class="t">Brown Eyed Girl</span><span class="a">Van Morrison</span></li>
+<li data-group="rock"><span class="t">Working for the Weekend</span><span class="a">Loverboy</span></li>
+<li data-group="rock"><span class="t">Sweet Caroline</span><span class="a">Neil Diamond</span></li>
+<li data-group="rock"><span class="t">Locomotive Breath</span><span class="a">Jethro Tull</span></li>
+<li data-group="rock"><span class="t">Desperado</span><span class="a">Eagles</span></li>
+<li data-group="rock"><span class="t">Light My Fire</span><span class="a">The Doors</span></li>
+<li data-group="rock"><span class="t">Love Me Two Times</span><span class="a">The Doors</span></li>
+<li data-group="rock"><span class="t">Saturday Night's Alright</span><span class="a">Elton John</span></li>
+<li data-group="rock"><span class="t">Suzie Q</span><span class="a">CCR</span></li>
+<li data-group="rock"><span class="t">Fire and Rain</span><span class="a">James Taylor</span></li>
+<li data-group="rock"><span class="t">Saturday in the Park</span><span class="a">Chicago</span></li>
+<li data-group="rock"><span class="t">Colour My World</span><span class="a">Chicago</span></li>
+<li data-group="rock"><span class="t">Running to Stand Still</span><span class="a">U2</span></li>
+<li data-group="rock"><span class="t">Escape (Piña Colada Song)</span><span class="a">Rupert Holmes</span></li>
+<li data-group="rock"><span class="t">Peaceful Easy Feeling</span><span class="a">Eagles</span></li>
+<li data-group="rock"><span class="t">Hotel California</span><span class="a">Eagles</span></li>
+<li data-group="rock"><span class="t">Long December</span><span class="a">Counting Crows</span></li>
+<li data-group="rock"><span class="t">Let It Be</span><span class="a">The Beatles</span></li>
+<li data-group="rock"><span class="t">Rocket Man</span><span class="a">Elton John</span></li>
+<li data-group="rock"><span class="t">Stacy's Mom</span><span class="a">Fountains of Wayne</span></li>
+<li data-group="rock"><span class="t">Tiny Dancer</span><span class="a">Elton John</span></li>
+<li data-clip="clips/we-can-work-it-out.mp4" data-group="rock"><span class="t">We Can Work It Out</span><span class="a">The Beatles</span></li>
+<li data-group="country"><span class="t">Fast as You</span><span class="a">Dwight Yoakam</span></li>
+<li data-group="country"><span class="t">Pretty Little Lie</span><span class="a">Blackberry Smoke</span></li>
+<li data-group="country"><span class="t">Firecracker</span><span class="a">Josh Turner</span></li>
+<li data-group="country"><span class="t">Good Ol' Boys</span><span class="a">Waylon Jennings</span></li>
+<li data-group="country"><span class="t">Take a Little Ride</span><span class="a">Jason Aldean</span></li>
+<li data-group="country"><span class="t">Real Good Man</span><span class="a">Tim McGraw</span></li>
+<li data-group="country"><span class="t">Trouble</span><span class="a">Travis Tritt</span></li>
+<li data-group="country"><span class="t">Family Tradition</span><span class="a">Hank Jr.</span></li>
+<li data-group="country"><span class="t">Dust on the Bottle</span><span class="a">David Lee Murphy</span></li>
+<li data-group="country"><span class="t">Friends in Low Places</span><span class="a">Garth Brooks</span></li>
+<li data-group="country"><span class="t">Dirt Road Anthem</span><span class="a">Jason Aldean</span></li>
+<li data-group="country"><span class="t">Wagon Wheel</span><span class="a">Old Crow Medicine Show</span></li>
+<li data-group="country"><span class="t">16 Tons</span><span class="a">Tennessee Ernie Ford</span></li>
+<li data-clip="clips/folsom-prison-blues.mp4" data-group="country"><span class="t">Folsom Prison Blues</span><span class="a">Johnny Cash</span></li>
+<li data-group="country"><span class="t">Fire Away</span><span class="a">Chris Stapleton</span></li>
+<li data-group="country"><span class="t">Drink in My Hand</span><span class="a">Eric Church</span></li>
+<li data-group="rock"><span class="t">Dock of the Bay</span><span class="a">Otis Redding</span></li>
+<li data-group="country"><span class="t">Why Don't We Just Dance</span><span class="a">Josh Turner</span></li>
+<li data-group="country"><span class="t">Country Girl</span><span class="a">Luke Bryan</span></li>
+<li data-group="country"><span class="t">Boys 'Round Here</span><span class="a">Blake Shelton</span></li>
+<li data-group="country"><span class="t">Chicken Fried</span><span class="a">Zac Brown Band</span></li>
+<li data-group="country"><span class="t">Cocaine Blues</span><span class="a">Johnny Cash</span></li>
+<li data-group="country"><span class="t">Ring of Fire</span><span class="a">Johnny Cash</span></li>
+<li data-group="country"><span class="t">Ain't My Fault</span><span class="a">Brothers Osborne</span></li>
+<li data-group="country"><span class="t">Guitars, Cadillacs</span><span class="a">Dwight Yoakam</span></li>
+<li data-group="country"><span class="t">Marry for Money</span><span class="a">Trace Adkins</span></li>
+<li data-group="country"><span class="t">Copperhead Road</span><span class="a">Steve Earle</span></li>
+<li data-group="country"><span class="t">Fishing in the Dark</span><span class="a">Nitty Gritty Dirt Band</span></li>
+<li data-group="country"><span class="t">Chattahoochee</span><span class="a">Alan Jackson</span></li>
+<li data-group="country"><span class="t">Honky Tonk Bar Association</span><span class="a">Garth Brooks</span></li>
+<li data-group="country"><span class="t">On the Road Again</span><span class="a">Willie Nelson</span></li>
+<li data-group="country"><span class="t">Take Me Home, Country Roads</span><span class="a">John Denver</span></li>
+<li data-group="country"><span class="t">Amarillo by Morning</span><span class="a">George Strait</span></li>
+<li data-group="country"><span class="t">Good Hearted Woman</span><span class="a">Waylon &amp; Willie</span></li>
+<li data-group="country"><span class="t">What Was I Thinkin'</span><span class="a">Dierks Bentley</span></li>
+<li data-group="country"><span class="t">Somewhere on a Beach</span><span class="a">Dierks Bentley</span></li>
+<li data-group="country"><span class="t">I Love This Bar</span><span class="a">Toby Keith</span></li>
+</ul>
+<p class="none" hidden="" id="none">Todavía no está en la lista. Pídela igual, aceptamos pedidos.</p>
+<div class="ask">
+<h3>Pide una canción</h3>
+<p>Toca <strong>Pedir</strong> en cualquier canción de arriba, o escribe una que no esté. Dinos para qué show y trataremos de incluirla. Si no la sabemos, la destrozaremos con total confianza.</p>
+<form action="https://formspree.io/f/xnpngylq" class="form" id="requestForm" method="POST">
+<input name="_subject" type="hidden" value="Song request from jimandrobacoustic.com"/>
+<label>Canción<input id="reqSong" name="song" placeholder="Piano Man" required="" type="text"/></label>
+<div class="row">
+<label>¿Para qué show?<select id="reqShow" name="show"><option value="Any show">Cualquier show</option></select></label>
+<label>Tu nombre<input autocomplete="name" name="name" placeholder="Opcional" type="text"/></label>
+</div>
+<button class="btn btn--red" type="submit">Enviar pedido</button>
+</form>
+</div>
+</div>
+</section>
+<section class="cta-band">
+<div class="wrap">
+<h2>¿Las quieres en tu local?</h2>
+<p>Bares, cervecerías, terrazas y fiestas privadas en todo Wisconsin.</p>
+<a class="btn" href="index.html#book">Contrata al dúo</a>
+<a class="btn" href="bio.html">Conoce a Jim &amp; Rob</a>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="clipTitle" class="clip-box" id="clipBox">
+<video controls="" id="clipVideo" playsinline="" preload="none"></video>
+<div class="bar"><span id="clipTitle"></span><button id="clipClose" type="button">Cerrar</button></div>
+</dialog>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<a class="wordmark" href="index.html">Jim <span>&amp;</span> Rob</a>
+<p style="margin:.5rem 0 0">Dúo acústico. En vivo y sin filtro por todo Wisconsin.</p>
+</div>
+<p style="margin:0"><a href="tel:+13099228098">309-922-8098</a>  /  <a href="mailto:booking@jimandrobacoustic.com">booking@jimandrobacoustic.com</a>  /  <a href="https://www.facebook.com/jimandrobacoustic" rel="noopener" target="_blank">Facebook</a>  /  <a href="https://share.google/kUyvJl4ItI7OSsEgC" rel="noopener" target="_blank">Reseñas en Google</a></p>
+<p class="fine">© 2026 Jim &amp; Rob Acoustic Duo. Más barato que la terapia.</p>
+</div>
+</footer>
+<script src="../js/site.js?v=5"></script>
+<script>
+  const songs = [...document.querySelectorAll('#setlist li')];
+  const search = document.getElementById('search'), count = document.getElementById('count'), none = document.getElementById('none');
+  const buttons = [...document.querySelectorAll('.filters button')];
+  let filter = 'all';
+  function update() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    songs.forEach(li => {
+      const ok = (filter === 'all' || li.dataset.group === filter) && (li.querySelector('.t').textContent + ' ' + li.querySelector('.a').textContent).toLowerCase().includes(q);
+      li.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = `${shown} song${shown === 1 ? '' : 's'}`;
+    none.hidden = shown > 0;
+  }
+  search.addEventListener('input', update);
+  // Request buttons: fill the request form with the song and jump to it
+  const reqSong = document.getElementById('reqSong');
+  songs.forEach(li => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'req'; b.textContent = 'Pedir';
+    const title = li.querySelector('.t').textContent, artist = li.querySelector('.a').textContent;
+    b.setAttribute('aria-label', `Request ${title}`);
+    b.addEventListener('click', () => {
+      reqSong.value = `${title} (${artist})`;
+      reqSong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      reqSong.focus({ preventScroll: true });
+    });
+    if (li.dataset.clip) {
+      const p = document.createElement('button');
+      p.type = 'button'; p.className = 'play'; p.textContent = '▶ Play';
+      p.setAttribute('aria-label', `Escuchar un clip en vivo de ${title}`);
+      p.addEventListener('click', () => openClip(li.dataset.clip, title));
+      li.append(p);
+    }
+    li.append(b);
+  });
+
+  // Song requests go straight to the songs app and Setlight. Formspree is only a backup
+  // if neither can be reached, so gig nights don't use up the booking form's Formspree credits.
+  const reqForm = document.getElementById('requestForm');
+  const SETLIGHT_ROOM = '5seeb4hc'; // the part after /r# in Setlight's request link
+  reqForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = reqForm.querySelector('button[type=submit]');
+    const f = new FormData(reqForm);
+    const show = document.getElementById('reqShow').selectedOptions[0].textContent;
+    const sl = new FormData();
+    sl.append('song', f.get('song')); sl.append('name', f.get('name') || ''); sl.append('note', 'For ' + show);
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    // no-cors: the request is delivered, the reply can't be read; a network failure still rejects
+    const send = (url, body) => fetch(url, { method: 'POST', body, mode: 'no-cors', keepalive: true });
+    const results = await Promise.allSettled([
+      send('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', f),
+      SETLIGHT_ROOM ? send(`https://setlight.2ri4carlsonj.workers.dev/api/rooms/${SETLIGHT_ROOM}/requests`, sl) : Promise.reject()
+    ]);
+    if (results.some(r => r.status === 'fulfilled')) {
+      let msg = document.getElementById('reqThanks');
+      if (!msg) { msg = document.createElement('p'); msg.id = 'reqThanks'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:1rem 0 0;font-weight:700'; reqForm.after(msg); }
+      msg.textContent = '¡Recibido! \u201c' + f.get('song') + '\u201d está en nuestra lista para ' + show + '. La tocaremos si podemos.';
+      reqForm.querySelector('#reqSong').value = '';
+      btn.disabled = false; btn.textContent = 'Enviar otro pedido';
+    } else {
+      reqForm.submit(); // backup: Formspree emails it (skips this listener)
+    }
+  });
+
+  // Show picker: fill from the gig list on the home page. Value starts with YYYY-MM-DD so the gig-day request sheet can sort by show.
+  fetch('index.html').then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const pick = document.getElementById('reqShow');
+    doc.querySelectorAll('.gig').forEach(g => {
+      const [y, m, d] = g.dataset.date.split('-').map(Number);
+      if (new Date(y, m - 1, d) < today) return;
+      const when = g.querySelector('time').firstChild.textContent.trim();
+      const day = g.querySelector('time small').textContent.slice(0, 3);
+      const venue = g.querySelector('.where').firstChild.textContent.trim();
+      const town = g.querySelector('.where span').textContent.split(',').pop().trim();
+      const o = document.createElement('option');
+      o.value = `${g.dataset.date} | ${venue}, ${town}`;
+      o.textContent = `${day} ${when}: ${venue}, ${town}`;
+      pick.append(o);
+    });
+    if (pick.options.length > 1) pick.selectedIndex = 1; // default to the next show
+  }).catch(() => {});
+
+  // Live clip player: songs with data-clip="clips/name.mp4" get a Play button (poster: same name .jpg)
+  const box = document.getElementById('clipBox'), vid = document.getElementById('clipVideo');
+  function openClip(src, title) {
+    vid.src = src; vid.poster = src.replace(/\.mp4$/, '.jpg');
+    document.getElementById('clipTitle').textContent = title + ', live';
+    box.showModal(); vid.play().catch(() => {});
+  }
+  // Stop the clip directly too, since not every browser fires 'close' reliably
+  const shut = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); if (box.open) box.close(); };
+  box.addEventListener('close', shut); // Esc key
+  box.addEventListener('click', e => { if (e.target === box) shut(); });
+  document.getElementById('clipClose').addEventListener('click', shut);
+  document.querySelectorAll('[data-feature]').forEach(b => b.addEventListener('click', () => openClip(b.dataset.feature, b.dataset.title)));
+  document.getElementById('clipNote').hidden = !songs.some(li => li.dataset.clip);
+  buttons.forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    update();
+  }));
+  update();
+</script>
+<!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "44e75ec612b742958d0a54833a6e67bc"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

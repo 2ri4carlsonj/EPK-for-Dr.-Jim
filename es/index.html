@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jim &amp; Rob Acoustic Duo | Dúo de piano y contrabajo, Wisconsin</title>
+<link href="https://www.jimandrobacoustic.com/es/" rel="canonical"/>
+<meta content="Jim &amp; Rob Acoustic Duo: piano, contrabajo y dos voces. Del rock clásico al country moderno en bares, cervecerías y tabernas de Wisconsin. Nominados a los premios WAMI, Banda/Artista de Versiones, 2026 y 2027." name="description"/>
+<meta content="Jim &amp; Rob Acoustic Duo" property="og:title"/>
+<meta content="Piano, contrabajo, dos voces. Sin pistas grabadas. Contrátanos para tu bar." property="og:description"/>
+<meta content="https://www.jimandrobacoustic.com/gallery-2.jpg" property="og:image"/>
+<link href="../favicon.ico" rel="icon" sizes="16x16 32x32 48x48"/>
+<link href="../favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Instrument+Sans:wght@400;600;700&amp;family=Martian+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/tour.css?v=7" rel="stylesheet"/>
+<style>
+    /* HERO: the poster. Headline and sticker on the left, the silent live loop and next-show ticket on the right */
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero .wrap {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px);
+      align-items: center; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 80px);
+    }
+    .hero-copy { position: relative; }
+    .hero .stamp {
+      position: absolute; right: 0; top: -.5rem; z-index: 2; --tilt: -10deg; transform: rotate(-10deg);
+      display: grid; place-items: center; text-align: center; width: 8.5rem; height: 8.5rem; border-radius: 50%; padding: 1rem;
+      font-size: .7rem; line-height: 1.25; box-shadow: 0 0 0 4px var(--black), 0 0 0 6px var(--teal); margin: 0;
+    }
+    .hero .stamp b { display: block; font: 900 2rem/1 var(--display); }
+    .kicker { font: 700 .8rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; color: var(--teal); margin: 0 0 1rem; }
+    .hero h1 { font-size: clamp(3.4rem, 5.2vw, 5rem); line-height: .86; padding-right: 8.5rem; }
+    .hero h1 .h1-top { display: block; }
+    .hero h1 .red { display: block; }
+    .proof { margin: 0 0 1.8rem; display: grid; gap: .7rem; }
+    .proof div { display: grid; grid-template-columns: 8.2rem 1fr; gap: 1rem; align-items: baseline; }
+    .proof dt { font: 700 .72rem/1.3 var(--mono); text-transform: uppercase; color: var(--teal); }
+    .proof dd { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--bone-2); }
+    .callline { margin: 1.2rem 0 0; font-size: .95rem; color: var(--bone-2); }
+    .callline a { color: var(--bone); font-weight: 700; white-space: nowrap; }
+    .hero .lead { margin: 1.5rem 0 2rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn--req { flex-basis: 100%; justify-content: space-between; background: var(--teal); border-color: var(--teal); color: var(--ink); }
+    .btn--req:hover, .btn--req:focus-visible { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--teal); }
+    .btn--req small { font: 600 .8rem/1.2 var(--body); text-transform: none; letter-spacing: 0; opacity: .85; }
+    .hero-side { display: grid; gap: 18px; }
+    .hero-photo { position: relative; margin: 0; }
+    .hero-photo video, .hero-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .hero-photo::before {
+      content: ""; position: absolute; z-index: 2; top: -12px; left: 18%; width: 110px; height: 28px;
+      background: rgba(255, 250, 238, .72); transform: rotate(-5deg); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .hero-photo::after {
+      content: ""; position: absolute; z-index: 2; bottom: -10px; right: 10%; width: 96px; height: 26px;
+      background: rgba(255, 250, 238, .72); transform: rotate(4deg);
+    }
+    .hero-photo figcaption {
+      position: absolute; z-index: 2; left: 12px; bottom: 14px;
+      background: var(--fire); color: #fff; font: 700 .68rem/1 var(--mono);
+      text-transform: uppercase; padding: .6em .7em;
+    }
+    .quotes { margin-top: 1.8rem; display: grid; gap: 1rem; max-width: 30rem; }
+    .quotes blockquote { margin: 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--fire); }
+    .quotes p { margin: 0; font-size: 1.05rem; }
+    .quotes cite { display: block; margin-top: .3rem; font: 700 .7rem/1.3 var(--mono); text-transform: uppercase; color: var(--fire); font-style: normal; }
+    .quotes cite span { text-transform: none; font: 400 .8rem/1.3 var(--body); color: inherit; opacity: .75; }
+    .quotes > a { font-weight: 700; color: inherit; }
+    /* Next-show ticket: torn stub with a perforated edge */
+    .ticket {
+      display: grid; grid-template-columns: auto 1fr; gap: 0; text-decoration: none; color: var(--paper);
+      background: var(--ink); border: 2px solid var(--line); box-shadow: 6px 6px 0 var(--fire);
+    }
+    .ticket .stub {
+      display: grid; place-content: center; text-align: center; padding: 14px 18px;
+      background: var(--fire); color: #fff; border-right: 3px dashed var(--ink);
+      font: 700 .62rem/1.3 var(--mono); text-transform: uppercase;
+    }
+    .ticket .stub b { display: block; font: 900 2.6rem/.9 var(--display); }
+    .ticket .info { padding: 12px 16px; display: grid; gap: 2px; min-width: 0; }
+    .ticket .when { font: 700 .72rem/1.2 var(--mono); text-transform: uppercase; color: var(--teal); }
+    .ticket .venue { font: 900 clamp(1.6rem, 3vw, 2.1rem)/1 var(--display); text-transform: uppercase; }
+    .ticket .town { font-size: .95rem; color: rgba(241, 230, 207, .8); }
+    .ticket:hover { box-shadow: 8px 8px 0 var(--teal); }
+
+    /* NEXT-UP MARQUEE */
+    .next-up { background: var(--red); color: #fff; }
+    .next-up .wrap { display: flex; align-items: center; gap: .6rem 1.25rem; min-height: 60px; padding-top: 10px; padding-bottom: 10px; }
+    .next-up .tag { display: inline-flex; align-items: center; flex: none; font: 700 .72rem/1 var(--mono); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: .55em .7em; }
+    .next-up a { flex: none; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; text-decoration: none; border-bottom: 2px solid #fff; }
+    .marquee { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+    .track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+    .track > div { display: flex; }
+    .track span { font: 800 1.55rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+    .track span::after { content: "\2605"; color: #ffc21a; margin: 0 1.3rem; font-size: 1rem; vertical-align: middle; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .pause { flex: none; min-height: 44px; padding: 0 .9em; background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .6); font: 700 .7rem/1 var(--mono); text-transform: uppercase; cursor: pointer; }
+    .pause:hover { border-color: #fff; background: #fff; color: var(--red); }
+    @media (prefers-reduced-motion: reduce) { .pause { display: none; } .marquee { overflow-x: auto; } }
+
+    /* SHOWS: a tour poster, dates stacked big */
+    .tour { text-align: center; }
+    .tour h2 { font-size: clamp(3.4rem, 11vw, 8.5rem); }
+    .tour .sub { font: 700 clamp(.75rem, 1.5vw, .95rem)/1 var(--mono); color: var(--bone); text-transform: uppercase; letter-spacing: .3em; margin: 1rem 0 0; }
+    .gigs { list-style: none; margin: clamp(36px, 5vw, 56px) auto 0; padding: 0; max-width: 940px; text-align: left; }
+    .gig {
+      display: grid; grid-template-columns: 9rem 1fr auto; gap: 1.25rem; align-items: baseline;
+      padding: 1.2rem 0; border-top: 2px solid var(--line);
+    }
+    .gig:last-child { border-bottom: 2px solid var(--line); }
+    .gig time { font: 900 2.7rem/.9 var(--display); text-transform: uppercase; }
+    .gig time small { display: block; font: 700 .68rem/1.4 var(--mono); color: var(--mute); text-transform: uppercase; margin-top: .35rem; letter-spacing: 0; }
+    .gig .where { font: 800 clamp(1.5rem, 2.8vw, 2.15rem)/1 var(--display); text-transform: uppercase; }
+    .gig .where span { display: block; font: 400 .98rem/1.4 var(--body); color: var(--bone-2); text-transform: none; margin-top: .3rem; }
+    .gig .hrs { font: 700 .85rem/1 var(--mono); color: var(--bone); white-space: nowrap; }
+    .gig.is-next time { color: var(--fire); }
+    .gig.is-next .where::after { content: "Next up"; display: inline-block; margin-left: .6rem; vertical-align: middle; font: 700 .62rem/1 var(--mono); text-transform: uppercase; background: var(--fire); color: #fff; padding: .45em .55em; }
+    .gigs-empty { color: var(--mute); padding: 2rem 0; }
+    .gig-links { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: -.35rem; }
+    .gig-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .85em; border: 2px solid var(--line); color: var(--bone); font: 700 .66rem/1 var(--mono); text-transform: uppercase; text-decoration: none; }
+    .gig-links a:hover, .gig-links a:focus-visible { border-color: var(--fire); background: var(--fire); color: #fff; }
+    .alerts { max-width: 940px; margin: 2.5rem auto 0; padding: 1.25rem; background: var(--paper); color: var(--ink); display: grid; gap: .75rem; text-align: left; box-shadow: 6px 6px 0 var(--fire); }
+    .alerts h3 { font-size: 1.9rem; margin: 0; color: var(--ink); }
+    .alerts p { margin: 0; color: var(--ink); opacity: .8; }
+    .alerts form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .alerts input[type=email] { flex: 1 1 240px; min-height: 52px; padding: 0 1em; font: 400 1.05rem/1.4 var(--body); border: 2px solid var(--ink); border-radius: 0; background: #fffaf0; color: var(--ink); }
+    .alerts .btn { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: none; }
+    .alerts .btn:hover { background: var(--fire); border-color: var(--fire); color: #fff; transform: none; }
+    .tour-foot { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 24px; align-items: center; color: var(--bone-2); }
+    .tour-foot a:not(.btn) { color: var(--bone); font-weight: 700; }
+
+    /* WATCH */
+    .vids { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(16px, 3vw, 40px); align-items: end; }
+    .vid video { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); display: block; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--paper); }
+    .vid h3 { margin-top: 1rem; font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+    .vid p { color: var(--bone-2); margin: .4rem 0 0; }
+    .vid .btn { display: inline-flex; }
+    .live-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-top: clamp(40px, 6vw, 72px); }
+    .live-head h3 { font-size: clamp(2rem, 3.6vw, 3rem); }
+    .live-head p { margin: 0; color: var(--bone-2); }
+    .live { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(14px, 2vw, 22px); }
+    .live a { display: block; text-decoration: none; color: var(--bone); }
+    .live .thumb { position: relative; display: block; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+    .live a:hover .thumb, .live a:focus-visible .thumb { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--paper); }
+    .live img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .live .thumb::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; box-sizing: border-box; background: var(--ink); color: var(--fire); font-size: 1.15rem; transition: transform .15s; }
+    .live a:hover .thumb::after, .live a:focus-visible .thumb::after { transform: translate(-50%, -50%) scale(1.15); }
+    .live .len { position: absolute; right: 6px; bottom: 6px; padding: 3px 6px; background: var(--ink); color: var(--paper); font: 700 .68rem/1 var(--mono); }
+    .live b { display: block; margin-top: .7rem; font: 800 1.45rem/1.05 var(--display); text-transform: uppercase; }
+    .live a:not([href]) { cursor: default; opacity: .55; }
+    .live a:not([href]) .thumb::after { content: "Soon"; width: auto; height: auto; border-radius: 0; padding: 4px 10px; font: 700 .7rem/1 var(--mono); text-transform: uppercase; }
+    .yt-box { padding: 0; border: 4px solid var(--paper); background: var(--ink); width: min(94vw, 960px); }
+    .yt-box::backdrop { background: rgba(0, 0, 0, .85); }
+    .yt-box iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .yt-box .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ink); color: var(--paper); font: 800 1.35rem/1 var(--display); text-transform: uppercase; }
+    .yt-box .bar button { min-height: 40px; padding: 0 1em; background: var(--fire); color: #fff; border: 0; font: 700 .7rem/1 var(--mono); text-transform: uppercase; cursor: pointer; }
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.5vw, 18px); margin-top: clamp(32px, 4vw, 52px); }
+    .shots img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+    /* DUO */
+    .duo .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .duo-photo { position: relative; }
+    .duo-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transform: rotate(-1.5deg); }
+    .duo-photo::before { content: ""; position: absolute; z-index: 2; top: -10px; left: 40%; width: 110px; height: 28px; background: rgba(255, 250, 238, .72); transform: rotate(3deg); }
+    .members { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+    .members div { border-top: 5px solid var(--fire); padding-top: .9rem; }
+    .members h3 { font-size: 2.6rem; }
+    .members p { color: var(--bone-2); margin: .3rem 0 0; font-size: 1rem; }
+    .genres { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font: 800 1.45rem/1.2 var(--display); text-transform: uppercase; color: var(--bone-2); margin: 0 0 2rem; padding: 0; list-style: none; }
+    .genres li + li::before { content: "/"; color: var(--fire); margin-right: 1.25rem; }
+    .duo .links { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* ROOMS */
+    .rooms { list-style: none; margin: 0; padding: 0; }
+    .rooms a {
+      display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 1.5rem; align-items: center;
+      padding: 1.6rem 0; border-top: 2px solid var(--line); text-decoration: none;
+    }
+    .rooms li:last-child a { border-bottom: 2px solid var(--line); }
+    .rooms h3 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); transition: color .15s; }
+    .rooms p { margin: 0; color: var(--bone-2); }
+    .rooms .go { font: 700 .72rem/1 var(--mono); text-transform: uppercase; padding: .7em .8em; background: var(--ink); color: var(--paper); white-space: nowrap; }
+    .rooms a:hover h3 { color: #fff; }
+
+    @media (max-width: 880px) {
+      .hero .wrap, .duo .wrap { grid-template-columns: 1fr; }
+      .vids { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: repeat(2, 1fr); }
+      .live { grid-template-columns: repeat(2, 1fr); }
+      .live b { font-size: 1.15rem; }
+      .live .thumb::after { width: 40px; height: 40px; font-size: .9rem; }
+      .rooms a { grid-template-columns: 1fr; gap: .5rem; }
+      .rooms .go { justify-self: start; margin-top: .4rem; }
+    }
+    /* Phones: next-show ticket right under the headline, the live loop after the buttons */
+    @media (max-width: 880px) {
+      .hero .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: relative; }
+      .hero-copy, .hero-side { display: contents; }
+      .kicker { order: 1; } .hero h1 { order: 2; } .ticket { order: 3; margin-top: 1.6rem; }
+      .hero .lead { order: 4; } .proof { order: 5; } .hero-ctas { order: 6; } .callline { order: 7; } .hero-photo { order: 8; margin-top: 2.2rem; }
+      .hero .stamp { top: clamp(20px, 4vw, 40px); right: var(--gutter); }
+    }
+    @media (max-width: 560px) {
+      .gig .hrs { margin-top: .35rem; }
+      .hero .stamp { width: 6.4rem; height: 6.4rem; font-size: .56rem; padding: .7rem; top: 18px; right: 10px; }
+      .hero .stamp b { font-size: 1.5rem; }
+      .hero h1 { font-size: clamp(2.8rem, 12.5vw, 4.2rem); padding-right: 0; }
+      .hero h1 .h1-top { padding-right: 6.8rem; }
+      .proof div { grid-template-columns: 1fr; gap: .2rem; }
+      .kicker { padding-right: 6.6rem; }
+      .gig { grid-template-columns: 6.2rem 1fr; gap: .25rem 1rem; }
+      .gig .hrs { grid-column: 2; font-size: .78rem; }
+      .gig time { font-size: 2.1rem; }
+      .members { grid-template-columns: 1fr; }
+      .next-up .wrap { flex-wrap: wrap; }
+      .marquee { order: 3; flex-basis: 100%; }
+      .next-up a { margin-left: auto; }
+    }
+  </style>
+
+
+
+
+<link href="https://www.jimandrobacoustic.com/" hreflang="en" rel="alternate"/><link href="https://www.jimandrobacoustic.com/es/" hreflang="es" rel="alternate"/><link href="https://www.jimandrobacoustic.com/" hreflang="x-default" rel="alternate"/><style>.lang-switch{margin-left:12px;font-size:.85em;opacity:.85;white-space:nowrap}</style></head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a aria-label="Jim y Rob, inicio" class="wordmark" href="#top">Jim <span>&amp;</span> Rob</a>
+<button aria-controls="nav" aria-expanded="false" class="menu-btn" id="menuBtn">Menú</button>
+<ul class="nav" id="nav">
+<li><a href="#shows">Fechas</a></li>
+<li><a href="#watch">Videos</a></li>
+<li><a href="#duo">El dúo</a></li>
+<li><a href="songs.html">Canciones</a></li>
+<li><a href="bio.html">Bio</a></li>
+<li><a class="btn btn--red" href="#book">Contrátanos</a></li>
+<li></li><li><a class="lang-switch" href="https://www.jimandrobacoustic.com/" hreflang="en" lang="en">English</a></li></ul>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div class="hero-copy">
+<a class="stamp" href="bio.html#wami" style="text-decoration:none;color:var(--ink)" title="Nominaciones WAMI, 2026 y 2027">2× nominados WAMI<b>Banda de Versiones</b></a>
+<p class="kicker">Piano · Contrabajo · Dos voces</p>
+<h1><span class="h1-top">Jim &amp; Rob</span> <span class="red">Acoustic Duo</span></h1>
+<p class="lead">Rock clásico y country para cantar en bares, cervecerías, restaurantes y residencias de mayores de Wisconsin. En vivo, sin pistas grabadas.</p>
+<dl class="proof">
+<div><dt>Hemos tocado en</dt><dd>The Castaway · Timber Club · Reefpoint Brew House · The Dam Tavern · Salute To Everyone</dd></div>
+<div><dt>Fácil de contratar</dt><dd>Desde $300 por un show de 3 horas · Totalmente autónomos: solo necesitamos un espacio de 3,5×3,5 m y un enchufe · Montaje en una hora · Volumen adaptado a tu sala</dd></div>
+<div><dt>Dónde</dt><dd>Con base en Milwaukee. Viajamos hasta tres horas (con cargo por traslado).</dd></div>
+</dl>
+<div class="hero-ctas">
+<a class="btn btn--red" href="#book">Consultar una fecha</a>
+<a class="btn" href="#watch">
+<span aria-hidden="true" class="meter"><i></i><i></i><i></i><i></i></span>
+            Míranos tocar
+          </a>
+<a class="btn btn--req" href="songs.html#songs">♫ Pide una canción para nuestro próximo show <small>Elige entre más de 80 →</small></a>
+</div>
+<p class="callline">Llama o escribe <a href="tel:+13099228098">309-922-8098</a>. Contesta una persona de verdad, casi siempre Jim.</p>
+</div>
+<div class="hero-side">
+<figure class="hero-photo">
+<img alt="Rob en el contrabajo y Jim en el teclado, tocando en vivo en Bootleggers" fetchpriority="high" src="../photo-bootleggers.jpg"/>
+<figcaption>En vivo en Bootleggers</figcaption>
+</figure>
+<!-- Filled in by js/site.js from the first upcoming show below -->
+<a class="ticket" hidden="" href="#shows" id="nextShow"></a>
+</div>
+</div>
+</section>
+<div class="next-up" hidden="" id="nextUp">
+<div class="wrap">
+<span class="tag"><span aria-hidden="true" class="meter"><i></i><i></i><i></i><i></i></span>Próximo show</span>
+<div class="marquee"><div class="track" id="marquee"></div></div>
+<button aria-pressed="false" class="pause" id="pauseMotion" type="button">Pausa</button>
+<a href="#shows">Todas las fechas</a>
+</div>
+</div>
+<!-- ============ SHOWS ============
+       To add a gig: copy one <li class="gig"> block and change the date and text.
+       data-date is YYYY-MM-DD. Past dates hide themselves automatically.
+       Optional: add data-fb="https://www.facebook.com/events/..." to show a Facebook event button.
+       Optional, for Google: data-venue-url="https://the venue's own site" and data-cover="0" (or the cover charge in dollars, like "5").
+       Leave them off when you're not sure; Google treats them as nice-to-have. -->
+<section class="section tour band--yellow" id="shows">
+<div class="wrap">
+<h2>La gira de tabernas</h2>
+<p class="sub">Wisconsin 2026–27</p>
+<ol class="gigs" id="gigs">
+<li class="gig" data-cover="0" data-date="2026-12-19">
+<time datetime="2026-12-19">19 dic<small>Sábado</small></time>
+<div class="where">Cousins Bar and Grill<span>1090 Main St, Plain</span></div>
+<div class="hrs">7–10 pm</div>
+</li>
+<li class="gig" data-cover="0" data-date="2026-12-27" data-venue-url="https://oogabrewing.com/">
+<time datetime="2026-12-27">27 dic<small>Domingo</small></time>
+<div class="where">Ooga Brewing<span>301 S Spring St, Beaver Dam</span></div>
+<div class="hrs">2:30–5:30 pm</div>
+</li>
+<li class="gig" data-cover="0" data-date="2027-02-06" data-venue-url="https://www.facebook.com/TheDamTavern">
+<time datetime="2027-02-06">6 feb<small>Sábado</small></time>
+<div class="where">The Dam Tavern<span>436 Madison St, Beaver Dam</span></div>
+<div class="hrs">3–6 pm</div>
+</li>
+<li class="gig" data-cover="0" data-date="2027-02-12" data-venue-url="https://funfinder.info/businesses/salute-to-everyone/">
+<time datetime="2027-02-12">12 feb<small>Viernes</small></time>
+<div class="where">Salute To Everyone<span>1107 S 10th St, Manitowoc</span></div>
+<div class="hrs">8–11 pm</div>
+</li>
+<li class="gig" data-cover="0" data-date="2027-02-13">
+<time datetime="2027-02-13">13 feb<small>Sábado</small></time>
+<div class="where">Spirits on State St<span>302 W State St, Fox Lake</span></div>
+<div class="hrs">8–11 pm</div>
+</li>
+<li class="gig" data-cover="0" data-date="2027-04-16">
+<time datetime="2027-04-16">16 abr<small>Viernes</small></time>
+<div class="where">Riley Tavern<span>8205 Klevenville-Riley Rd, Verona</span></div>
+<div class="hrs">7–10 pm</div>
+</li>
+</ol>
+<div class="alerts">
+<h3>Recibe avisos de shows</h3>
+<p>Nuevas fechas en tu correo, más o menos una vez al mes. Sin spam, solo dónde encontrarnos.</p>
+<form action="https://formspree.io/f/xnpngylq" method="POST">
+<input name="_subject" type="hidden" value="Show alert signup from jimandrobacoustic.com"/>
+<label class="sr-only" for="alertEmail">Correo</label>
+<input autocomplete="email" id="alertEmail" name="email" placeholder="tu@correo.com" required="" type="email"/>
+<button class="btn" type="submit">Suscribirme</button>
+</form>
+</div>
+<p class="gigs-empty" hidden="" id="gigsEmpty">Pronto habrá nuevas fechas. Síguenos en Facebook para enterarte primero.</p>
+<div class="tour-foot">
+<span>¿Quieres tu bar en esta lista?</span>
+<a class="btn btn--red" href="#book">Reserva una fecha</a>
+<a href="https://www.facebook.com/jimandrobacoustic" rel="noopener" target="_blank">Novedades en Facebook</a>
+<a href="https://share.google/kUyvJl4ItI7OSsEgC" rel="noopener" target="_blank">Reseñas en Google</a>
+</div>
+</div>
+</section>
+<section class="section band--blue" id="watch">
+<div class="wrap">
+<div class="section-head">
+<h2>Escúchalo <span class="red">tú mismo</span></h2>
+<p class="lead">Esto fue el sábado pasado. Imagínalo en tu local un viernes por la noche.</p>
+</div>
+<div class="vids vid">
+<video controls="" playsinline="" poster="../clips/cousins-live.jpg" preload="metadata">
+<source src="../clips/cousins-live.mp4" type="video/mp4"/>
+</video>
+<div>
+<h3>Sábado por la noche en Cousins</h3>
+<p>Cousins Bar and Grill, Plain, WI · 19 de diciembre de 2026. Una canción, una toma y todo el bar cantando. Gracias por recibirnos, Cousins.</p>
+<a class="btn btn--red" href="#book" style="margin-top:1.2rem">Reserva una noche así</a>
+</div>
+</div>
+<div class="vids vid" style="margin-top:clamp(28px,4vw,48px)">
+<video controls="" playsinline="" poster="../promo-poster.jpg" preload="metadata">
+<source src="../promo.mp4" type="video/mp4"/>
+</video>
+<div>
+<h3>La presentación en 35 segundos</h3>
+<p>Shows reales, sonido real: cuatro canciones en vivo desde dos bares de Wisconsin.</p>
+</div>
+</div>
+<!-- Full songs live on YouTube. Fill in data-yt with each video's ID (the part after youtu.be/) to switch a card on. -->
+<div class="live-head">
+<h3>En vivo en The Castaway</h3>
+<p>Diez canciones completas de una sola tarde. Toca una y súbele el volumen.</p>
+</div>
+<ul class="live" id="live">
+<li><a data-title="Folsom Prison Blues" data-yt="iTphtL88rb8"><span class="thumb"><img alt="" loading="lazy" src="../castaway/folsom-prison-blues.jpg"/><span class="len">2:47</span></span><b>Folsom Prison Blues</b></a></li>
+<li><a data-title="Piano Man" data-yt="NYqBskUguI4"><span class="thumb"><img alt="" loading="lazy" src="../castaway/piano-man.jpg"/><span class="len">4:29</span></span><b>Piano Man</b></a></li>
+<li><a data-title="Sweet Caroline" data-yt="LjNoUc-WNac"><span class="thumb"><img alt="" loading="lazy" src="../castaway/sweet-caroline.jpg"/><span class="len">3:58</span></span><b>Sweet Caroline</b></a></li>
+<li><a data-title="Hotel California" data-yt="0OUU4h5K7Qk"><span class="thumb"><img alt="" loading="lazy" src="../castaway/hotel-california.jpg"/><span class="len">6:40</span></span><b>Hotel California</b></a></li>
+<li><a data-title="You May Be Right" data-yt="uzaxwN-yCZw"><span class="thumb"><img alt="" loading="lazy" src="../castaway/you-may-be-right.jpg"/><span class="len">4:01</span></span><b>You May Be Right</b></a></li>
+<li><a data-title="Save a Horse (Ride a Cowboy)" data-yt="vIbR5lkgb9Q"><span class="thumb"><img alt="" loading="lazy" src="../castaway/save-a-horse-ride-a-cowboy.jpg"/><span class="len">3:34</span></span><b>Save a Horse (Ride a Cowboy)</b></a></li>
+<li><a data-title="I Love This Bar" data-yt="MWsctsjVnCg"><span class="thumb"><img alt="" loading="lazy" src="../castaway/i-love-this-bar.jpg"/><span class="len">3:31</span></span><b>I Love This Bar</b></a></li>
+<li><a data-title="Ramblin' Man" data-yt="tx4HKv_4ORQ"><span class="thumb"><img alt="" loading="lazy" src="../castaway/ramblin-man.jpg"/><span class="len">3:51</span></span><b>Ramblin’ Man</b></a></li>
+<li><a data-title="We Can Work It Out" data-yt="GTe5onHpKcA"><span class="thumb"><img alt="" loading="lazy" src="../castaway/we-can-work-it-out.jpg"/><span class="len">2:39</span></span><b>We Can Work It Out</b></a></li>
+<li><a data-title="Peanuts Theme" data-yt="zTu53qxmr14"><span class="thumb"><img alt="" loading="lazy" src="../castaway/peanuts-theme.jpg"/><span class="len">1:49</span></span><b>Peanuts Theme</b></a></li>
+</ul>
+<dialog aria-labelledby="ytTitle" class="yt-box" id="ytBox">
+<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" id="ytFrame" title="Video en vivo de Jim &amp; Rob"></iframe>
+<div class="bar"><span id="ytTitle"></span><button id="ytClose" type="button">Cerrar</button></div>
+</dialog>
+<div class="shots">
+<img alt="Rob en el contrabajo y Jim en el teclado frente a un muro de piedra" loading="lazy" src="../gallery-2.jpg"/>
+<img alt="Jim y Rob con el contrabajo en un local" loading="lazy" src="../gallery-1.jpg"/>
+<img alt="Rob tocando el contrabajo en una sala con luz azul" loading="lazy" src="../gallery-3.jpg"/>
+<img alt="Jim cantando al teclado en un show al aire libre" loading="lazy" src="../gallery-4.jpg"/>
+</div>
+</div>
+</section>
+<section class="section duo" id="duo">
+<div class="wrap">
+<div class="duo-photo">
+<img alt="Jim y Rob posando con el contrabajo" loading="lazy" src="../photo-duo.jpg"/>
+</div>
+<div>
+<h2>Dos tipos. <span class="red">Un dúo acústico</span> con mucho volumen.</h2>
+<div class="members">
+<div>
+<h3>Jim</h3>
+<p>Teclado y voz. De Milwaukee. Se sabe cada letra que olvidaste que sabías.</p>
+</div>
+<div>
+<h3>Rob</h3>
+<p>Contrabajo y voz. Los graves y la razón por la que la gente baila.</p>
+</div>
+</div>
+<p class="lead">Un repertorio que va de los Beatles a Johnny Cash y Neil Diamond. Una noche es un bar lleno gritando “Sweet Caroline”. El mismo dúo, otra perilla de volumen.</p>
+<ul class="genres">
+<li>Rock clásico</li><li>Country moderno</li><li>Clásicos de antaño</li><li>Pedidos</li>
+</ul>
+<div class="links">
+<a class="btn" href="songs.html">Ver la lista de canciones</a>
+<a class="btn" href="bio.html">Lee la bio (casi toda cierta)</a>
+</div>
+</div>
+</div>
+</section>
+<section class="section band--pink" id="rooms">
+<div class="wrap">
+<div class="section-head">
+<h2>Elige tu <span class="red">sala</span></h2>
+<p class="lead">Cada tipo de sala tiene su propio repertorio y su propio volumen.</p>
+</div>
+<ul class="rooms">
+<li><a href="bars.html">
+<h3>Bares y restaurantes</h3>
+<p>Versiones llenas de energía, pedidos en vivo y canciones para cantar los viernes y en terrazas.</p>
+<span class="go">Reservas para bares</span>
+</a></li>
+<li><a href="upscale.html">
+<h3>Restaurantes con cena</h3>
+<p>Clásicos del jazz y de los crooners a un volumen que permite conversar.</p>
+<span class="go">Reservas para restaurantes</span>
+</a></li>
+<li><a href="senior-living.html">
+<h3>Residencias de mayores</h3>
+<p>Shows cálidos e interactivos para residencias independientes, asistidas y de cuidado de la memoria.</p>
+<span class="go">Reservas para residencias</span>
+</a></li>
+</ul>
+</div>
+</section>
+<section class="section book" id="book">
+<div class="wrap">
+<div>
+<h2>Contrata <span class="red">al dúo</span></h2>
+<p class="lead">Llama, escribe o manda un correo. Contesta una persona de verdad, casi siempre Jim.</p>
+<a class="phone" href="tel:+13099228098">309-922-8098</a>
+<a class="email" href="mailto:booking@jimandrobacoustic.com">booking@<wbr/>jimandrobacoustic.com</a>
+<p class="small">O escríbenos por <a href="https://www.facebook.com/jimandrobacoustic" rel="noopener" target="_blank">Facebook</a>.</p>
+<div class="quotes">
+<blockquote><p>“¡Estuvo genial, Jim y Rob! ¡Muchas gracias!”</p><cite>D.A., reseña en línea</cite></blockquote>
+<blockquote><p lang="es">“Mi favorita los amo.”</p><cite>K.S., reseña en línea <span></span></cite></blockquote>
+<a href="https://share.google/kUyvJl4ItI7OSsEgC" rel="noopener" target="_blank">Lee nuestras reseñas en Google →</a>
+</div>
+</div>
+<form action="https://formspree.io/f/xnpngylq" class="form" method="POST">
+<input name="_subject" type="hidden" value="New booking request from jimandrobacoustic.com"/>
+<h3>Consultar una fecha</h3>
+<div class="row">
+<label>Tu nombre<input autocomplete="name" name="name" required="" type="text"/></label>
+<label>Correo<input autocomplete="email" name="email" required="" type="email"/></label>
+</div>
+<div class="row">
+<label>Local<input name="venue" placeholder="The Dam Tavern" type="text"/></label>
+<label>Fecha que quieres<input name="date" type="date"/></label>
+</div>
+<label>Tipo de local
+          <select name="room">
+<option>Bar o restaurante</option>
+<option>Cervecería o viñedo</option>
+<option>Restaurante con cena</option>
+<option>Residencias de mayores</option>
+<option>Fiesta privada</option>
+<option>Otro</option>
+</select>
+</label>
+<label>Algo más<textarea name="message" placeholder="Terraza o interior, hora de inicio, público habitual"></textarea></label>
+<button class="btn btn--red" type="submit">Enviar</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<a class="wordmark" href="#top">Jim <span>&amp;</span> Rob</a>
+<p style="margin:.5rem 0 0">Dúo acústico. En vivo y sin filtro por todo Wisconsin.</p>
+</div>
+<p style="margin:0"><a href="tel:+13099228098">309-922-8098</a>  /  <a href="mailto:booking@jimandrobacoustic.com">booking@jimandrobacoustic.com</a>  /  <a href="https://www.facebook.com/jimandrobacoustic" rel="noopener" target="_blank">Facebook</a>  /  <a href="https://share.google/kUyvJl4ItI7OSsEgC" rel="noopener" target="_blank">Reseñas en Google</a></p>
+<p class="fine">© 2026 Jim &amp; Rob Acoustic Duo. Más barato que la terapia.</p>
+</div>
+</footer>
+<script src="../js/site.js?v=5"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","@id":"https://www.jimandrobacoustic.com/#duo",
+ "name":"Jim & Rob Acoustic Duo","url":"https://www.jimandrobacoustic.com/",
+ "image":"https://www.jimandrobacoustic.com/gallery-2.jpg",
+ "description":"Piano and upright bass duo playing live classic rock, country and sing-along favorites for bars, brewhouses, dinner clubs and senior living across Wisconsin.",
+ "genre":["Classic rock","Country","Oldies"],"foundingLocation":{"@type":"Place","name":"Milwaukee, Wisconsin"},
+ "telephone":"+1-309-922-8098","email":"booking@jimandrobacoustic.com",
+ "member":[{"@type":"Person","name":"Jim Carlson"},{"@type":"Person","name":"Rob Junceau"}],
+ "alternateName":"Dr. Jim and the Junkyard Dawg",
+ "subjectOf":{"@type":"VideoObject","name":"Jim & Rob Acoustic Duo live at Cousins Bar and Grill, Plain, WI",
+   "description":"Piano and upright bass duo Jim & Rob playing to a sing-along crowd at Cousins Bar and Grill in Plain, Wisconsin, December 19, 2026.",
+   "thumbnailUrl":"https://www.jimandrobacoustic.com/clips/cousins-live.jpg","contentUrl":"https://www.jimandrobacoustic.com/clips/cousins-live.mp4",
+   "uploadDate":"2026-12-20","duration":"PT45S"},
+ "award":["WAMI Award nominee, Cover Band/Act, 2026","WAMI Award nominee, Cover Band/Act, 2027"],
+ "sameAs":["https://www.facebook.com/jimandrobacoustic"]}
+</script>
+<script>
+/* Builds schema.org Event data for Google from the upcoming shows in the list below.
+   endDate is added only when the listing shows an end time (like "7–10 pm").
+   organizer "url" and "offers" are added only when a show carries data-venue-url or data-cover (see the note above the list). */
+document.addEventListener('DOMContentLoaded',function(){
+  var today=new Date().toISOString().slice(0,10), ev=[];
+  function pad(n){return ('0'+n).slice(-2);}
+  function offsetFor(d){var off='-06:00';try{var z=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',timeZoneName:'shortOffset'}).formatToParts(new Date(d+'T18:00:00Z')).find(function(p){return p.type==='timeZoneName'}).value.match(/-(\d+)/);if(z)off='-'+pad(z[1])+':00';}catch(e){}return off;}
+  function nextDay(d){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+1);return t.toISOString().slice(0,10);}
+  document.querySelectorAll('#gigs .gig').forEach(function(g){
+    var d=g.getAttribute('data-date'); if(!d||d<today) return;
+    var w=g.querySelector('.where'), sp=w&&w.querySelector('span'); if(!w) return;
+    var venue=w.firstChild.textContent.trim(), addr=sp?sp.textContent.trim():'';
+    var hrs=((g.querySelector('.hrs')||{}).textContent||'').trim(), start=d, endDate=null;
+    if(/\d/.test(hrs)&&typeof gigTimes==='function'){
+      var t=gigTimes(hrs), off=offsetFor(d);
+      start=d+'T'+pad(t.start[0])+':'+pad(t.start[1])+':00'+off;
+      if(/\d\s*(?::\d{2})?\s*(?:am|pm)?\s*[\u2013-]\s*\d/i.test(hrs)){
+        var ed=(t.end[0]*60+t.end[1]<=t.start[0]*60+t.start[1])?nextDay(d):d;
+        endDate=ed+'T'+pad(t.end[0])+':'+pad(t.end[1])+':00'+offsetFor(ed);
+      }
+    }
+    var parts=addr.split(','), street=parts.slice(0,-1).join(',').trim(), city=(parts.length>1?parts[parts.length-1]:addr).trim();
+    var e={"@context":"https://schema.org","@type":"MusicEvent","name":"Jim & Rob Acoustic Duo at "+venue,"startDate":start,
+      "description":"Jim & Rob Acoustic Duo, a piano and upright bass duo, play live classic rock, country and sing-along favorites at "+venue+" in "+city+", Wisconsin.",
+      "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+      "location":{"@type":"Place","name":venue,"address":{"@type":"PostalAddress","streetAddress":street,"addressLocality":city,"addressRegion":"WI","addressCountry":"US"}},
+      "performer":{"@id":"https://www.jimandrobacoustic.com/#duo","@type":"MusicGroup","name":"Jim & Rob Acoustic Duo"},
+      "organizer":{"@type":"Organization","name":venue},"image":"https://www.jimandrobacoustic.com/gallery-2.jpg",
+      "url":"https://www.jimandrobacoustic.com/#shows"};
+    if(endDate) e.endDate=endDate;
+    var vu=g.getAttribute('data-venue-url'); if(vu&&/^https:\/\//.test(vu)) e.organizer.url=vu;
+    var cover=g.getAttribute('data-cover');
+    if(cover!==null&&/^\d+(\.\d{1,2})?$/.test(cover)) e.offers={"@type":"Offer","price":cover,"priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.jimandrobacoustic.com/#shows","validFrom":d};
+    ev.push(e);
+  });
+  if(ev.length){var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ev);document.head.appendChild(s);}
+});
+</script>
+<script>
+  // Live at The Castaway: cards with a YouTube ID link to YouTube, and open in a pop-up player when JS runs
+  (function () {
+    const box = document.getElementById('ytBox'), frame = document.getElementById('ytFrame');
+    if (!box) return;
+    document.querySelectorAll('#live a').forEach(a => {
+      const id = a.dataset.yt.trim();
+      if (!/^[\w-]{11}$/.test(id)) return; // no video yet: card stays dimmed as "Soon"
+      a.href = 'https://youtu.be/' + id;
+      a.setAttribute('aria-label', `Reproducir ${a.dataset.title}, en vivo en The Castaway`);
+      a.addEventListener('click', e => {
+        if (typeof box.showModal !== 'function') return; // old browser: just open YouTube
+        e.preventDefault();
+        frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        document.getElementById('ytTitle').textContent = a.dataset.title + ', live';
+        box.showModal();
+      });
+    });
+    // Removing the src stops the sound; done directly too, since not every browser fires 'close' reliably
+    const shut = () => { frame.removeAttribute('src'); if (box.open) box.close(); };
+    box.addEventListener('close', shut); // Esc key
+    box.addEventListener('click', e => { if (e.target === box) shut(); });
+    document.getElementById('ytClose').addEventListener('click', shut);
+  })();
+</script>
+<!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "44e75ec612b742958d0a54833a6e67bc"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
