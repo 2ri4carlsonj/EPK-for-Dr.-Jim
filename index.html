@@ -283,7 +283,9 @@
   <!-- ============ SHOWS ============
        To add a gig: copy one <li class="gig"> block and change the date and text.
        data-date is YYYY-MM-DD. Past dates hide themselves automatically.
-       Optional: add data-fb="https://www.facebook.com/events/..." to show a Facebook event button. -->
+       Optional: add data-fb="https://www.facebook.com/events/..." to show a Facebook event button.
+       Optional, for Google: data-venue-url="https://the venue's own site" and data-cover="0" (or the cover charge in dollars, like "5").
+       Leave them off when you're not sure; Google treats them as nice-to-have. -->
   <section class="section tour band--yellow" id="shows">
     <div class="wrap">
       <h2>The Tavern Tour</h2>
@@ -524,24 +526,40 @@
  "sameAs":["https://www.facebook.com/jimandrobacoustic"]}
 </script>
 <script>
-/* Builds schema.org Event data for Google from the upcoming shows in the list below */
+/* Builds schema.org Event data for Google from the upcoming shows in the list below.
+   endDate is added only when the listing shows an end time (like "7–10 pm").
+   organizer "url" and "offers" are added only when a show carries data-venue-url or data-cover (see the note above the list). */
 document.addEventListener('DOMContentLoaded',function(){
   var today=new Date().toISOString().slice(0,10), ev=[];
+  function pad(n){return ('0'+n).slice(-2);}
+  function offsetFor(d){var off='-06:00';try{var z=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',timeZoneName:'shortOffset'}).formatToParts(new Date(d+'T18:00:00Z')).find(function(p){return p.type==='timeZoneName'}).value.match(/-(\d+)/);if(z)off='-'+pad(z[1])+':00';}catch(e){}return off;}
+  function nextDay(d){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+1);return t.toISOString().slice(0,10);}
   document.querySelectorAll('#gigs .gig').forEach(function(g){
     var d=g.getAttribute('data-date'); if(!d||d<today) return;
     var w=g.querySelector('.where'), sp=w&&w.querySelector('span'); if(!w) return;
     var venue=w.firstChild.textContent.trim(), addr=sp?sp.textContent.trim():'';
-    var hrs=(g.querySelector('.hrs')||{}).textContent||'', start=d;
-    var m=hrs.match(/(\d{1,2})(?::(\d{2}))?/), pm=/pm/i.test(hrs);
-    if(m){var h=+m[1]; if(pm&&h<12&&!(/am/i.test(hrs.split(/[\u2013-]/)[0])))h+=12; var off='-06:00';try{var z=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',timeZoneName:'shortOffset'}).formatToParts(new Date(d+'T18:00:00Z')).find(function(p){return p.type==='timeZoneName'}).value.match(/-(\d+)/);if(z)off='-'+('0'+z[1]).slice(-2)+':00';}catch(e){}
-    start=d+'T'+('0'+h).slice(-2)+':'+(m[2]||'00')+':00'+off;}
+    var hrs=((g.querySelector('.hrs')||{}).textContent||'').trim(), start=d, endDate=null;
+    if(/\d/.test(hrs)&&typeof gigTimes==='function'){
+      var t=gigTimes(hrs), off=offsetFor(d);
+      start=d+'T'+pad(t.start[0])+':'+pad(t.start[1])+':00'+off;
+      if(/\d\s*(?::\d{2})?\s*(?:am|pm)?\s*[\u2013-]\s*\d/i.test(hrs)){
+        var ed=(t.end[0]*60+t.end[1]<=t.start[0]*60+t.start[1])?nextDay(d):d;
+        endDate=ed+'T'+pad(t.end[0])+':'+pad(t.end[1])+':00'+offsetFor(ed);
+      }
+    }
     var parts=addr.split(','), street=parts.slice(0,-1).join(',').trim(), city=(parts.length>1?parts[parts.length-1]:addr).trim();
-    ev.push({"@context":"https://schema.org","@type":"MusicEvent","name":"Jim & Rob Acoustic Duo at "+venue,"startDate":start,
+    var e={"@context":"https://schema.org","@type":"MusicEvent","name":"Jim & Rob Acoustic Duo at "+venue,"startDate":start,
+      "description":"Jim & Rob Acoustic Duo, a piano and upright bass duo, play live classic rock, country and sing-along favorites at "+venue+" in "+city+", Wisconsin.",
       "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
       "location":{"@type":"Place","name":venue,"address":{"@type":"PostalAddress","streetAddress":street,"addressLocality":city,"addressRegion":"WI","addressCountry":"US"}},
       "performer":{"@id":"https://www.jimandrobacoustic.com/#duo","@type":"MusicGroup","name":"Jim & Rob Acoustic Duo"},
       "organizer":{"@type":"Organization","name":venue},"image":"https://www.jimandrobacoustic.com/gallery-2.jpg",
-      "url":"https://www.jimandrobacoustic.com/#shows"});
+      "url":"https://www.jimandrobacoustic.com/#shows"};
+    if(endDate) e.endDate=endDate;
+    var vu=g.getAttribute('data-venue-url'); if(vu&&/^https:\/\//.test(vu)) e.organizer.url=vu;
+    var cover=g.getAttribute('data-cover');
+    if(cover!==null&&/^\d+(\.\d{1,2})?$/.test(cover)) e.offers={"@type":"Offer","price":cover,"priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.jimandrobacoustic.com/#shows","validFrom":d};
+    ev.push(e);
   });
   if(ev.length){var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ev);document.head.appendChild(s);}
 });
