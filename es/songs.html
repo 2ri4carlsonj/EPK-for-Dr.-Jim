@@ -288,6 +288,8 @@
   // Song requests go straight to the songs app and Setlight. Formspree is only a backup
   // if neither can be reached, so gig nights don't use up the booking form's Formspree credits.
   const reqForm = document.getElementById('requestForm');
+  // Table-sign QR code lands on #request: jump again once the page has settled
+  if (/^#(request|tip)$/.test(location.hash)) addEventListener('load', () => setTimeout(() => document.querySelector(location.hash).scrollIntoView(), 150));
   const SETLIGHT_ROOM = '5seeb4hc'; // the part after /r# in Setlight's request link
   reqForm.addEventListener('submit', async e => {
     e.preventDefault();
