@@ -47,6 +47,8 @@ a { color: inherit; }
 ::selection { background: var(--red); color: #fff; }
 :focus-visible { outline: 3px solid var(--red-hot); outline-offset: 3px; }
 
+/* Tilted photos and the sticker animation poke past the screen edge; without this, phones widen the whole page */
+main { overflow-x: clip; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
