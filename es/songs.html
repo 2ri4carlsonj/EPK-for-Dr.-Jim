@@ -59,6 +59,13 @@
     .feature h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .4rem 0 .6rem; }
     .feature p { color: var(--bone-2); margin: 0 0 1.25rem; }
     @media (max-width: 720px) { .feature { grid-template-columns: 1fr; } }
+    .ask { scroll-margin-top: 240px; }
+    .tipjar { margin-top: 1.5rem; padding: 1.25rem; background: var(--char-2); border: 2px solid var(--red); }
+    .tipjar h4 { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; text-transform: uppercase; margin: 0 0 .4rem; color: var(--bone); }
+    .tipjar p { margin: 0 0 .5rem; }
+    .tiprow { display: grid; grid-template-columns: 4.2em repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; margin-top: 10px; font-weight: 700; color: var(--bone); }
+    .tiprow a { display: flex; align-items: center; justify-content: center; min-height: 48px; background: var(--red); color: #fff; font: 800 1rem/1 var(--body); text-decoration: none; }
+    .tiprow a:hover, .tiprow a:focus-visible { background: #fff; color: var(--red); }
     .ask .form { margin-top: 1.25rem; background: var(--char-2); }
   </style>
 
@@ -195,7 +202,7 @@
 <li data-group="country"><span class="t">I Love This Bar</span><span class="a">Toby Keith</span></li>
 </ul>
 <p class="none" hidden="" id="none">Todavía no está en la lista. Pídela igual, aceptamos pedidos.</p>
-<div class="ask">
+<div class="ask" id="request">
 <h3>Pide una canción</h3>
 <p>Toca <strong>Pedir</strong> en cualquier canción de arriba, o escribe una que no esté. Dinos para qué show y trataremos de incluirla. Si no la sabemos, la destrozaremos con total confianza.</p>
 <form action="https://formspree.io/f/xnpngylq" class="form" id="requestForm" method="POST">
@@ -207,6 +214,12 @@
 </div>
 <button class="btn btn--red" type="submit">Enviar pedido</button>
 </form>
+        <div class="tipjar" id="tip">
+          <h4>Propina para la banda</h4>
+          <p><strong>Cada propina se reparte entre Jim y Rob.</strong> Se abre el Venmo o PayPal de Jim, y él la comparte con Rob. Es opcional y no hace falta para pedir una canción.</p>
+          <div class="tiprow"><span>Venmo</span><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;amount=5&amp;note=Propina%20para%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con Venmo $5">$5</a><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;amount=10&amp;note=Propina%20para%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con Venmo $10">$10</a><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;amount=20&amp;note=Propina%20para%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con Venmo $20">$20</a><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;note=Propina%20para%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con Venmo, otra cantidad">Otra</a></div>
+          <div class="tiprow"><span>PayPal</span><a href="https://www.paypal.com/paypalme/tipthepianoman/5" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con PayPal $5">$5</a><a href="https://www.paypal.com/paypalme/tipthepianoman/10" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con PayPal $10">$10</a><a href="https://www.paypal.com/paypalme/tipthepianoman/20" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con PayPal $20">$20</a><a href="https://www.paypal.com/paypalme/tipthepianoman" target="_blank" rel="noopener" aria-label="Propina para Jim y Rob con PayPal, otra cantidad">Otra</a></div>
+        </div>
 </div>
 </div>
 </section>
@@ -293,7 +306,9 @@
     if (results.some(r => r.status === 'fulfilled')) {
       let msg = document.getElementById('reqThanks');
       if (!msg) { msg = document.createElement('p'); msg.id = 'reqThanks'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:1rem 0 0;font-weight:700'; reqForm.after(msg); }
-      msg.textContent = '¡Recibido! \u201c' + f.get('song') + '\u201d está en nuestra lista para ' + show + '. La tocaremos si podemos.';
+      msg.textContent = '¡Recibido! \u201c' + f.get('song') + '\u201d está en nuestra lista para ' + show + '. La tocaremos si podemos.' + ' \u00bfQuieres dejar propina? Se reparte entre Jim y Rob.';
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('#tip a[href*="venmo"]').forEach(l => { const u = new URL(l.href); u.searchParams.set('note', ('Propina para Jim & Rob: ' + f.get('song')).slice(0, 120)); l.href = u.href.replace(/\+/g, '%20'); });
       reqForm.querySelector('#reqSong').value = '';
       btn.disabled = false; btn.textContent = 'Enviar otro pedido';
     } else {

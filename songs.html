@@ -58,6 +58,13 @@
     .feature h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .4rem 0 .6rem; }
     .feature p { color: var(--bone-2); margin: 0 0 1.25rem; }
     @media (max-width: 720px) { .feature { grid-template-columns: 1fr; } }
+    .ask { scroll-margin-top: 240px; }
+    .tipjar { margin-top: 1.5rem; padding: 1.25rem; background: var(--char-2); border: 2px solid var(--red); }
+    .tipjar h4 { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; text-transform: uppercase; margin: 0 0 .4rem; color: var(--bone); }
+    .tipjar p { margin: 0 0 .5rem; }
+    .tiprow { display: grid; grid-template-columns: 4.2em repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; margin-top: 10px; font-weight: 700; color: var(--bone); }
+    .tiprow a { display: flex; align-items: center; justify-content: center; min-height: 48px; background: var(--red); color: #fff; font: 800 1rem/1 var(--body); text-decoration: none; }
+    .tiprow a:hover, .tiprow a:focus-visible { background: #fff; color: var(--red); }
     .ask .form { margin-top: 1.25rem; background: var(--char-2); }
   </style>
 
@@ -201,7 +208,7 @@
       </ul>
       <p class="none" id="none" hidden>Not on the list yet. Ask us anyway, we take requests.</p>
 
-      <div class="ask">
+      <div class="ask" id="request">
         <h3>Request a song</h3>
         <p>Tap <strong>Request</strong> on any song above, or type one we don't list. Tell us which show and we'll try to work it in. If we don't know it, we'll butcher it with confidence.</p>
         <form class="form" id="requestForm" action="https://formspree.io/f/xnpngylq" method="POST">
@@ -213,6 +220,12 @@
           </div>
           <button type="submit" class="btn btn--red">Send the request</button>
         </form>
+        <div class="tipjar" id="tip">
+          <h4>Tip the band</h4>
+          <p><strong>Every tip is split between Jim and Rob.</strong> It opens Jim’s Venmo or PayPal, and he shares it with Rob. Tips are optional and never needed for a request.</p>
+          <div class="tiprow"><span>Venmo</span><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;amount=5&amp;note=Tip%20for%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with Venmo $5">$5</a><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;amount=10&amp;note=Tip%20for%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with Venmo $10">$10</a><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;amount=20&amp;note=Tip%20for%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with Venmo $20">$20</a><a href="https://venmo.com/Jim-Carlson-12?txn=pay&amp;note=Tip%20for%20Jim%20%26%20Rob" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with Venmo, other amount">Other</a></div>
+          <div class="tiprow"><span>PayPal</span><a href="https://www.paypal.com/paypalme/tipthepianoman/5" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with PayPal $5">$5</a><a href="https://www.paypal.com/paypalme/tipthepianoman/10" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with PayPal $10">$10</a><a href="https://www.paypal.com/paypalme/tipthepianoman/20" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with PayPal $20">$20</a><a href="https://www.paypal.com/paypalme/tipthepianoman" target="_blank" rel="noopener" aria-label="Tip Jim and Rob with PayPal, other amount">Other</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -303,7 +316,9 @@
     if (results.some(r => r.status === 'fulfilled')) {
       let msg = document.getElementById('reqThanks');
       if (!msg) { msg = document.createElement('p'); msg.id = 'reqThanks'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:1rem 0 0;font-weight:700'; reqForm.after(msg); }
-      msg.textContent = 'Got it! \u201c' + f.get('song') + '\u201d is on our list for ' + show + '. We\u2019ll play it if we can.';
+      msg.textContent = 'Got it! \u201c' + f.get('song') + '\u201d is on our list for ' + show + '. We\u2019ll play it if we can. Want to tip the band? It\u2019s split between Jim and Rob.';
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('#tip a[href*="venmo"]').forEach(l => { const u = new URL(l.href); u.searchParams.set('note', ('Tip for Jim & Rob: ' + f.get('song')).slice(0, 120)); l.href = u.href.replace(/\+/g, '%20'); });
       reqForm.querySelector('#reqSong').value = '';
       btn.disabled = false; btn.textContent = 'Send another request';
     } else {
