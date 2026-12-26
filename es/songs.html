@@ -207,7 +207,7 @@
 <p>Toca <strong>Pedir</strong> en cualquier canción de arriba, o escribe una que no esté. Dinos para qué show y trataremos de incluirla. Si no la sabemos, la destrozaremos con total confianza.</p>
 <form action="https://formspree.io/f/xnpngylq" class="form" id="requestForm" method="POST">
 <input name="_subject" type="hidden" value="Song request from jimandrobacoustic.com"/>
-<label>Canción<input id="reqSong" name="song" placeholder="Piano Man" required="" type="text"/></label>
+<label>Canción<input id="reqSong" name="song" placeholder="Piano Man" required pattern=".*\S.*" title="Escribe el título de una canción" type="text"/></label>
 <div class="row">
 <label>¿Para qué show?<select id="reqShow" name="show"><option value="Any show">Cualquier show</option></select></label>
 <label>Tu nombre<input autocomplete="name" name="name" placeholder="Opcional" type="text"/></label>
@@ -285,8 +285,8 @@
     li.append(b);
   });
 
-  // Song requests go straight to the songs app and Setlight. Formspree is only a backup
-  // if neither can be reached, so gig nights don't use up the booking form's Formspree credits.
+  // Song requests go to the songs app and Setlight. The songs app confirms each save; if it can't,
+  // Formspree emails the request instead, so gig nights rarely use up the booking form's Formspree credits.
   const reqForm = document.getElementById('requestForm');
   // Table-sign QR code lands on #request: jump again once the page has settled
   if (/^#(request|tip)$/.test(location.hash)) addEventListener('load', () => setTimeout(() => document.querySelector(location.hash).scrollIntoView(), 150));
@@ -299,17 +299,15 @@
     const sl = new FormData();
     sl.append('song', f.get('song')); sl.append('name', f.get('name') || ''); sl.append('note', 'For ' + show);
     btn.disabled = true; btn.textContent = 'Enviando...';
-    // no-cors: the request is delivered, the reply can't be read; a network failure still rejects
-    const send = (url, body) => fetch(url, { method: 'POST', body, mode: 'no-cors', keepalive: true });
-    const results = await Promise.allSettled([
-      send('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', f),
-      SETLIGHT_ROOM ? send(`https://setlight.2ri4carlsonj.workers.dev/api/rooms/${SETLIGHT_ROOM}/requests`, sl) : Promise.reject()
-    ]);
-    if (results.some(r => r.status === 'fulfilled')) {
+    // Setlight's reply can't be read from here (no-cors), so it gets a copy but never counts as confirmation
+    if (SETLIGHT_ROOM) fetch(`https://setlight.2ri4carlsonj.workers.dev/api/rooms/${SETLIGHT_ROOM}/requests`, { method: 'POST', body: sl, mode: 'no-cors', keepalive: true }).catch(() => {});
+    // Needs the songs app to send access-control-allow-origin; without it every request goes to the Formspree backup
+    const saved = await fetch('https://jim-rob-songs-app.2ri4carlsonj.workers.dev/api/requests', { method: 'POST', body: f, keepalive: true }).then(r => r.ok, () => false);
+    if (saved) {
       let msg = document.getElementById('reqThanks');
-      if (!msg) { msg = document.createElement('p'); msg.id = 'reqThanks'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:1rem 0 0;font-weight:700'; reqForm.after(msg); }
+      if (!msg) { msg = document.createElement('p'); msg.id = 'reqThanks'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:1rem 0 0;font-weight:700;scroll-margin-top:148px'; reqForm.after(msg); }
       msg.textContent = '¡Recibido! \u201c' + f.get('song') + '\u201d está en nuestra lista para ' + show + '. La tocaremos si podemos.' + ' \u00bfQuieres dejar propina? Se reparte entre Jim y Rob.';
-      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      msg.scrollIntoView({ behavior: 'smooth', block: 'start' }); // keeps the tip buttons above the bottom bar
       document.querySelectorAll('#tip a[href*="venmo"]').forEach(l => { const u = new URL(l.href); u.searchParams.set('note', ('Propina para Jim & Rob: ' + f.get('song')).slice(0, 120)); l.href = u.href.replace(/\+/g, '%20'); });
       reqForm.querySelector('#reqSong').value = '';
       btn.disabled = false; btn.textContent = 'Enviar otro pedido';
