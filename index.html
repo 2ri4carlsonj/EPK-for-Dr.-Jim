@@ -17,37 +17,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;600;700&family=Martian+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tour.css?v=8">
   <style>
-    /* HERO: the poster. Headline and sticker on the left, the silent live loop and next-show ticket on the right */
+    /* HERO: the poster. Headline and buttons on the left, the photo with its sticker and the next-show ticket on the right */
     .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
     .hero .wrap {
-      display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 56px);
+      display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(24px, 4vw, 56px);
       align-items: center; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 80px);
     }
     .hero-copy { position: relative; }
     .hero .stamp {
-      position: absolute; right: 0; top: -.5rem; z-index: 2; --tilt: -10deg; transform: rotate(-10deg);
+      position: absolute; right: -1rem; top: -1.75rem; z-index: 2; --tilt: -10deg; transform: rotate(-10deg);
       display: grid; place-items: center; text-align: center; width: 8.5rem; height: 8.5rem; border-radius: 50%; padding: 1rem;
       font-size: .7rem; line-height: 1.25; box-shadow: 0 0 0 4px var(--black), 0 0 0 6px var(--teal); margin: 0;
     }
     .hero .stamp b { display: block; font: 900 2rem/1 var(--display); }
     .kicker { font: 700 .8rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .02em; color: var(--teal); margin: 0 0 1rem; }
-    .hero h1 { font-size: clamp(3.4rem, 5.2vw, 5rem); line-height: .86; padding-right: 8.5rem; }
+    .hero h1 { font-size: clamp(3.4rem, 5.2vw, 4.7rem); line-height: .95; }
     .hero h1 .h1-top { display: block; }
-    .hero h1 .red { display: block; }
+    .hero h1 .red { display: block; text-shadow: none; }
     .proof { margin: 0 0 1.8rem; display: grid; gap: .7rem; }
     .proof div { display: grid; grid-template-columns: 8.2rem 1fr; gap: 1rem; align-items: baseline; }
     .proof dt { font: 700 .72rem/1.3 var(--mono); text-transform: uppercase; color: var(--teal); }
     .proof dd { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--bone-2); }
-    .callline { margin: 1.2rem 0 0; font-size: .95rem; color: var(--bone-2); }
+    .book .proof dt { color: var(--ink); }
+    .price { margin: 1.75rem 0 0; font-size: 1.1rem; }
+    .price b { font: 900 2rem/1 var(--display); text-transform: uppercase; color: var(--teal); margin-right: .2em; }
+    .callline { margin: .5rem 0 0; font-size: .95rem; color: var(--bone-2); }
     .callline a { color: var(--bone); font-weight: 700; white-space: nowrap; }
     .hero .lead { margin: 1.5rem 0 2rem; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn--req { flex-basis: 100%; justify-content: space-between; background: var(--teal); border-color: var(--teal); color: var(--ink); }
-    .btn--req:hover, .btn--req:focus-visible { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--teal); }
+    .req-line { max-width: 940px; margin: 2.5rem auto 0; }
+    .btn--req { display: flex; text-align: left; text-wrap: balance; justify-content: space-between; background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: none; }
+    .btn--req:hover, .btn--req:focus-visible { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); }
     .btn--req small { font: 600 .8rem/1.2 var(--body); text-transform: none; letter-spacing: 0; opacity: .85; }
     .hero-side { display: grid; gap: 18px; }
     .hero-photo { position: relative; margin: 0; }
-    .hero-photo video, .hero-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .hero-photo video, .hero-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 100% 50%; display: block; }
     .hero-photo::before {
       content: ""; position: absolute; z-index: 2; top: -12px; left: 18%; width: 110px; height: 28px;
       background: rgba(255, 250, 238, .72); transform: rotate(-5deg); box-shadow: 0 1px 2px rgba(0,0,0,.08);
@@ -193,22 +197,21 @@
       .rooms a { grid-template-columns: 1fr; gap: .5rem; }
       .rooms .go { justify-self: start; margin-top: .4rem; }
     }
-    /* Phones: next-show ticket right under the headline, the live loop after the buttons */
+    /* Phones: the photo right under the headline, the next-show ticket last */
     @media (max-width: 880px) {
       .hero .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: relative; }
       .hero-copy, .hero-side { display: contents; }
-      .kicker { order: 1; } .hero h1 { order: 2; } .ticket { order: 3; margin-top: 1.6rem; }
-      .hero .lead { order: 4; } .proof { order: 5; } .hero-ctas { order: 6; } .callline { order: 7; } .hero-photo { order: 8; margin-top: 2.2rem; }
-      .hero .stamp { top: clamp(20px, 4vw, 40px); right: var(--gutter); }
+      .kicker { order: 1; } .hero h1 { order: 2; } .hero-photo { order: 3; margin-top: 1.75rem; }
+      .hero .lead { order: 4; } .hero-ctas { order: 5; } .price { order: 6; } .callline { order: 7; } .ticket { order: 8; margin-top: 1.6rem; }
     }
     @media (max-width: 560px) {
       .gig .hrs { margin-top: .35rem; }
-      .hero .stamp { width: 6.4rem; height: 6.4rem; font-size: .56rem; padding: .7rem; top: 18px; right: 10px; }
+      .hero .stamp { width: 6.4rem; height: 6.4rem; font-size: .56rem; padding: .7rem; top: -2rem; right: -.4rem; }
       .hero .stamp b { font-size: 1.5rem; }
-      .hero h1 { font-size: clamp(2.8rem, 12.5vw, 4.2rem); padding-right: 0; }
-      .hero h1 .h1-top { padding-right: 6.8rem; }
+      .hero h1 { font-size: clamp(2.8rem, 12.5vw, 4.2rem); }
+      .hero-ctas .btn { flex: 1 1 auto; padding: 0 1em; }
+      .btn--req { flex-wrap: wrap; padding: .9em 1.2em; }
       .proof div { grid-template-columns: 1fr; gap: .2rem; }
-      .kicker { padding-right: 6.6rem; }
       .gig { grid-template-columns: 6.2rem 1fr; gap: .25rem 1rem; }
       .gig .hrs { grid-column: 2; font-size: .78rem; }
       .gig time { font-size: 2.1rem; }
@@ -217,6 +220,7 @@
       .marquee { order: 3; flex-basis: 100%; }
       .next-up a { margin-left: auto; }
     }
+    @media (max-width: 360px) { .hero .stamp { top: -.75rem; } }
   </style>
 
 
@@ -247,28 +251,22 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <a class="stamp" href="bio.html#wami" title="WAMI nominations, 2026 and 2027" style="text-decoration:none;color:var(--ink)">2&times; WAMI nominees<b>Cover Band</b></a>
         <p class="kicker">Piano &middot; Upright bass &middot; Two voices</p>
         <h1><span class="h1-top">Jim &amp; Rob</span> <span class="red">Acoustic Duo</span></h1>
         <p class="lead">Classic rock and country sing-alongs for Wisconsin bars, brewhouses, dinner clubs and senior living. Live, with no backing tracks.</p>
-        <dl class="proof">
-          <div><dt>Played</dt><dd>The Castaway &middot; Timber Club &middot; Reefpoint Brew House &middot; The Dam Tavern &middot; Salute To Everyone</dd></div>
-          <div><dt>Easy to book</dt><dd>From $300 for a 2-hour show, $100 each additional hour &middot; Totally self-contained: we just need a 12&times;12&nbsp;ft space and one outlet &middot; Set up in one hour &middot; Volume set to your room</dd></div>
-          <div><dt>Where</dt><dd>Based in Milwaukee. We travel up to three hours (travel charge applies).</dd></div>
-        </dl>
         <div class="hero-ctas">
           <a href="#book" class="btn btn--red">Check a date</a>
           <a href="#watch" class="btn">
-            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             Watch us play
           </a>
-          <a href="songs.html#songs" class="btn btn--req">&#9835; Request a song for our next show <small>Pick from 80+ &rarr;</small></a>
         </div>
+        <p class="price"><b>From $300</b> for a 2-hour show</p>
         <p class="callline">Call or text <a href="tel:+13099228098">309-922-8098</a>. A real human answers, usually Jim.</p>
       </div>
       <div class="hero-side">
         <figure class="hero-photo">
           <img src="photo-bootleggers.jpg" alt="Rob on upright bass and Jim at the keys, playing live at Bootleggers" fetchpriority="high">
+          <a class="stamp" href="bio.html#wami" title="WAMI nominations, 2026 and 2027" style="text-decoration:none;color:var(--ink)">2&times; WAMI nominees<b>Cover Band</b></a>
           <figcaption>Live at Bootleggers</figcaption>
         </figure>
         <!-- Filled in by js/site.js from the first upcoming show below -->
@@ -329,6 +327,7 @@
           <div class="hrs">7&ndash;10 pm</div>
         </li>
       </ol>
+      <p class="req-line"><a href="songs.html#songs" class="btn btn--req">&#9835; Request a song for our next show <small>Pick from 80+ &rarr;</small></a></p>
       <div class="alerts">
         <h3>Get show alerts</h3>
         <p>New dates in your inbox, about once a month. No spam, just where to find us.</p>
@@ -465,6 +464,11 @@
       <div>
         <h2>Book <span class="red">the duo</span></h2>
         <p class="lead">Call, text or email. A real human answers, usually Jim.</p>
+        <dl class="proof">
+          <div><dt>Played</dt><dd>The Castaway &middot; Timber Club &middot; Reefpoint Brew House &middot; The Dam Tavern &middot; Salute To Everyone</dd></div>
+          <div><dt>Easy to book</dt><dd>From $300 for a 2-hour show, $100 each additional hour &middot; Totally self-contained: we just need a 12&times;12&nbsp;ft space and one outlet &middot; Set up in one hour &middot; Volume set to your room</dd></div>
+          <div><dt>Where</dt><dd>Based in Milwaukee. We travel up to three hours (travel charge applies).</dd></div>
+        </dl>
         <a class="phone" href="tel:+13099228098">309-922-8098</a>
         <a class="email" href="mailto:booking@jimandrobacoustic.com">booking@<wbr>jimandrobacoustic.com</a>
         <p class="small">Or message us on <a href="https://www.facebook.com/jimandrobacoustic" target="_blank" rel="noopener">Facebook</a>.</p>
