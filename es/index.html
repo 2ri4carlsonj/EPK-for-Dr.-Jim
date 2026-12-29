@@ -66,6 +66,14 @@
       background: var(--fire); color: #fff; font: 700 .68rem/1 var(--mono);
       text-transform: uppercase; padding: .6em .7em;
     }
+    /* Hero video: silent loop until tapped, then the full clip with sound */
+    .hero-photo video { aspect-ratio: 16 / 9; background: var(--ink); }
+    .hero-play {
+      position: absolute; z-index: 2; right: 12px; bottom: 14px; min-height: 44px; padding: 0 1.1em; cursor: pointer;
+      background: var(--teal); color: var(--ink); border: 3px solid var(--ink); font: 700 .9rem/1 var(--body); text-transform: uppercase; letter-spacing: .04em;
+    }
+    .hero-play:hover, .hero-play:focus-visible { background: var(--paper); }
+    .hero-play[hidden], .hero-photo.playing > :not(video), .hero-photo.playing::before, .hero-photo.playing::after { display: none; }
     .quotes { margin-top: 1.8rem; display: grid; gap: 1rem; max-width: 30rem; }
     .quotes blockquote { margin: 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--fire); }
     .quotes p { margin: 0; font-size: 1.05rem; }
@@ -207,6 +215,7 @@
     }
     @media (max-width: 560px) {
       .gig .hrs { margin-top: .35rem; }
+      .hero-play { font-size: .78rem; padding: 0 .8em; }
       .hero .stamp { width: 6.4rem; height: 6.4rem; font-size: .5rem; padding: .7rem; top: -2rem; right: -.4rem; }
       .hero .stamp b { font-size: 1.15rem; }
       .hero h1 { font-size: clamp(2.8rem, 12.5vw, 4.2rem); }
@@ -260,10 +269,13 @@
         <p class="callline">Llama o escribe <a href="tel:+13099228098">309-922-8098</a>. Contesta una persona de verdad, casi siempre Jim.</p>
 </div>
 <div class="hero-side">
-<figure class="hero-photo">
-<img alt="Rob en el contrabajo y Jim en el teclado, tocando en vivo en Bootleggers" fetchpriority="high" src="../photo-bootleggers.jpg"/>
+<figure class="hero-photo" id="heroVideo">
+          <video autoplay muted loop playsinline preload="metadata" poster="../clips/ooga-live.jpg" data-full="../clips/ooga-live.mp4?hero" aria-label="Jim y Rob tocando ante una mesa llena en Ooga Brewing, en Beaver Dam">
+            <source src="../clips/ooga-loop.mp4" type="video/mp4">
+          </video>
           <a class="stamp" href="bio.html#wami" style="text-decoration:none;color:var(--ink)" title="Nominaciones WAMI, 2026 y 2027">2× nominados WAMI<b>Banda de Versiones</b></a>
-<figcaption>En vivo en Bootleggers</figcaption>
+<figcaption>En vivo en Ooga</figcaption>
+          <button type="button" class="hero-play" hidden>&#9654; Ver con sonido</button>
 </figure>
 <!-- Filled in by js/site.js from the first upcoming show below -->
 <a class="ticket" hidden="" href="#shows" id="nextShow"></a>
@@ -344,9 +356,19 @@
 <div class="wrap">
 <div class="section-head">
 <h2>Escúchalo <span class="red">tú mismo</span></h2>
-<p class="lead">Esto fue un sábado por la noche en diciembre. Imagínalo en tu local un viernes por la noche.</p>
+<p class="lead">Esto fue un domingo por la tarde en diciembre. Imagínalo en tu local un viernes por la noche.</p>
 </div>
 <div class="vids vid">
+        <video controls playsinline preload="metadata" poster="../clips/ooga-live.jpg">
+          <source src="../clips/ooga-live.mp4" type="video/mp4">
+        </video>
+        <div>
+          <h3>Mesa llena en Ooga</h3>
+          <p>Ooga Brewing, Beaver Dam, WI &middot; 27 de diciembre de 2026. Un domingo por la tarde, una mesa llena y Santa Claus en la pared. Video de Krista Wild.</p>
+          <a href="#book" class="btn btn--red" style="margin-top:1.2rem">Reserva una tarde así</a>
+        </div>
+      </div>
+      <div class="vids vid" style="margin-top:clamp(28px,4vw,48px)">
 <video controls="" playsinline="" poster="../clips/cousins-live.jpg" preload="metadata">
 <source src="../clips/cousins-live.mp4" type="video/mp4"/>
 </video>
@@ -514,10 +536,14 @@
  "telephone":"+1-309-922-8098","email":"booking@jimandrobacoustic.com",
  "member":[{"@type":"Person","name":"Jim Carlson"},{"@type":"Person","name":"Rob Junceau"}],
  "alternateName":"Dr. Jim and the Junkyard Dawg",
- "subjectOf":{"@type":"VideoObject","name":"Jim & Rob Acoustic Duo live at Cousins Bar and Grill, Plain, WI",
+ "subjectOf":[{"@type":"VideoObject","name":"Jim & Rob Acoustic Duo live at Ooga Brewing, Beaver Dam, WI",
+   "description":"Piano and upright bass duo Jim & Rob playing to a full table at Ooga Brewing in Beaver Dam, Wisconsin, December 27, 2026.",
+   "thumbnailUrl":"https://www.jimandrobacoustic.com/clips/ooga-live.jpg","contentUrl":"https://www.jimandrobacoustic.com/clips/ooga-live.mp4",
+   "uploadDate":"2026-12-29T06:00:00-06:00","duration":"PT26S"},
+   {"@type":"VideoObject","name":"Jim & Rob Acoustic Duo live at Cousins Bar and Grill, Plain, WI",
    "description":"Piano and upright bass duo Jim & Rob playing to a sing-along crowd at Cousins Bar and Grill in Plain, Wisconsin, December 19, 2026.",
    "thumbnailUrl":"https://www.jimandrobacoustic.com/clips/cousins-live.jpg","contentUrl":"https://www.jimandrobacoustic.com/clips/cousins-live.mp4",
-   "uploadDate":"2026-12-20T12:00:00-06:00","duration":"PT45S"},
+   "uploadDate":"2026-12-20T12:00:00-06:00","duration":"PT45S"}],
  "award":["WAMI Award nominee, Cover Band/Act, 2026","WAMI Award nominee, Cover Band/Act, 2027"],
  "sameAs":["https://www.facebook.com/jimandrobacoustic"]}
 </script>
@@ -583,6 +609,21 @@ document.addEventListener('DOMContentLoaded',function(){
     box.addEventListener('close', shut); // Esc key
     box.addEventListener('click', e => { if (e.target === box) shut(); });
     document.getElementById('ytClose').addEventListener('click', shut);
+  })();
+</script>
+<script>
+  // Hero video: "Play with sound" swaps the silent loop for the full clip
+  (function () {
+    const fig = document.getElementById('heroVideo'); if (!fig) return;
+    const v = fig.querySelector('video'), b = fig.querySelector('.hero-play');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.pause(); }
+    b.hidden = false;
+    const go = () => {
+      if (fig.classList.contains('playing')) return;
+      fig.classList.add('playing');
+      v.loop = false; v.muted = false; v.controls = true; v.src = v.dataset.full; v.play().catch(() => {}); v.focus();
+    };
+    b.addEventListener('click', go); v.addEventListener('click', go);
   })();
 </script>
 <!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "44e75ec612b742958d0a54833a6e67bc"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
