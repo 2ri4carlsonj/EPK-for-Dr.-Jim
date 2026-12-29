@@ -98,6 +98,12 @@ p { margin: 0 0 1em; }
 }
 .wordmark span { color: var(--fire); }
 .nav { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+.site-header a { white-space: nowrap; }
+/* The Spanish menu is longer: tighten it until there is room */
+@media (min-width: 881px) and (max-width: 1180px) {
+  html:lang(es) .nav { gap: .6rem; }
+  html:lang(es) .nav a { font-size: .8rem; letter-spacing: .02em; }
+}
 .nav a {
   text-decoration: none; font-weight: 700; font-size: .88rem;
   text-transform: uppercase; letter-spacing: .1em; color: rgba(241, 230, 207, .78);
@@ -182,7 +188,7 @@ p { margin: 0 0 1em; }
 .book h2 { font-size: clamp(3.2rem, 9.5vw, 7rem); }
 .book .lead { color: var(--bone-2); margin: 1.25rem 0 1.5rem; }
 .phone {
-  display: inline-block; font-family: var(--mono); font-weight: 700; font-size: clamp(1.8rem, 5.4vw, 3.3rem); line-height: 1;
+  display: inline-block; font-family: var(--mono); font-weight: 700; font-size: clamp(1.8rem, 4.7vw, 3.3rem); line-height: 1; white-space: nowrap;
   color: #fff; text-decoration: none; letter-spacing: -.02em;
   background: var(--fire); padding: .3em .4em; box-shadow: 5px 5px 0 var(--ink);
 }
